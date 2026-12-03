@@ -1,0 +1,133 @@
+{
+  "model": "MediaPipe Face Landmarker",
+  "notice": "실시간 측정 항목 정의이며 평균 얼굴 또는 적성 판정 기준이 아님",
+  "features": [
+    {
+      "id": "face_ratio",
+      "name": "얼굴 세로/가로 비율",
+      "source": "landmarks",
+      "formula": "distance(10,152)/distance(234,454)",
+      "unit": "ratio"
+    },
+    {
+      "id": "left_eye_open",
+      "name": "왼쪽 눈 개방 비율",
+      "source": "landmarks",
+      "formula": "(distance(385,380)+distance(387,373))/(2*distance(362,263))",
+      "unit": "ratio"
+    },
+    {
+      "id": "right_eye_open",
+      "name": "오른쪽 눈 개방 비율",
+      "source": "landmarks",
+      "formula": "(distance(160,144)+distance(158,153))/(2*distance(33,133))",
+      "unit": "ratio"
+    },
+    {
+      "id": "left_eye_angle",
+      "name": "왼쪽 눈꼬리 상대 각도",
+      "source": "landmarks",
+      "formula": "atan2(-(y263-y362),abs(x263-x362))*180/pi",
+      "unit": "degree"
+    },
+    {
+      "id": "right_eye_angle",
+      "name": "오른쪽 눈꼬리 상대 각도",
+      "source": "landmarks",
+      "formula": "atan2(-(y33-y133),abs(x33-x133))*180/pi",
+      "unit": "degree"
+    },
+    {
+      "id": "nose_width",
+      "name": "코 너비/얼굴 너비",
+      "source": "landmarks",
+      "formula": "distance(98,327)/distance(234,454)",
+      "unit": "ratio"
+    },
+    {
+      "id": "mouth_width",
+      "name": "입 너비/얼굴 너비",
+      "source": "landmarks",
+      "formula": "distance(61,291)/distance(234,454)",
+      "unit": "ratio"
+    },
+    {
+      "id": "smile",
+      "name": "미소 움직임",
+      "source": "blendshapes",
+      "keys": [
+        "mouthSmileLeft",
+        "mouthSmileRight"
+      ],
+      "aggregation": "mean",
+      "unit": "model_score",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "blink_left",
+      "name": "왼쪽 눈 감김",
+      "source": "blendshapes",
+      "keys": [
+        "eyeBlinkLeft"
+      ],
+      "aggregation": "mean",
+      "unit": "model_score",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "blink_right",
+      "name": "오른쪽 눈 감김",
+      "source": "blendshapes",
+      "keys": [
+        "eyeBlinkRight"
+      ],
+      "aggregation": "mean",
+      "unit": "model_score",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "jaw_open",
+      "name": "입 벌림",
+      "source": "blendshapes",
+      "keys": [
+        "jawOpen"
+      ],
+      "aggregation": "mean",
+      "unit": "model_score",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "brow_up",
+      "name": "눈썹 안쪽 올림",
+      "source": "blendshapes",
+      "keys": [
+        "browInnerUp"
+      ],
+      "aggregation": "mean",
+      "unit": "model_score",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "head_pose",
+      "name": "고개 방향",
+      "source": "facialTransformationMatrixes",
+      "unit": "degree",
+      "note": "행렬의 회전 성분을 추출하여 yaw/pitch/roll 계산; 좌표계와 행렬 배치 확인"
+    }
+  ]
+}

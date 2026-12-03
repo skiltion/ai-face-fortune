@@ -1,0 +1,2437 @@
+{
+  "version": "1.0",
+  "notice": "얼굴 특징과 무관하게 무작위로 선택하는 오락용 가상 콘텐츠입니다. 실제 능력, 성격, 관계 또는 미래를 예측하지 않습니다.",
+  "score_range": [
+    60,
+    100
+  ],
+  "categories": [
+    {
+      "id": "study",
+      "name": "학업운"
+    },
+    {
+      "id": "money",
+      "name": "재물운"
+    },
+    {
+      "id": "friendship",
+      "name": "친구운"
+    },
+    {
+      "id": "romance",
+      "name": "연애운"
+    },
+    {
+      "id": "luck",
+      "name": "행운지수"
+    }
+  ],
+  "score_bands": [
+    {
+      "min_score": 60,
+      "max_score": 69,
+      "label": "여유"
+    },
+    {
+      "min_score": 70,
+      "max_score": 79,
+      "label": "소소한 즐거움"
+    },
+    {
+      "min_score": 80,
+      "max_score": 89,
+      "label": "좋음"
+    },
+    {
+      "min_score": 90,
+      "max_score": 94,
+      "label": "매우 좋음"
+    },
+    {
+      "min_score": 95,
+      "max_score": 100,
+      "label": "특별한 행운"
+    }
+  ],
+  "fortunes": [
+    {
+      "id": "study_1_01",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "오늘은 책상 정리부터 시작해 봐요."
+    },
+    {
+      "id": "study_1_02",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "짧은 복습으로 하루를 시작해 봐요."
+    },
+    {
+      "id": "study_1_03",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "어려운 문제는 잠시 쉬었다 다시 만나 봐요."
+    },
+    {
+      "id": "study_1_04",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "한 페이지 읽기도 좋은 출발이에요."
+    },
+    {
+      "id": "study_1_05",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "모르는 단어 하나를 찾아보는 날이에요."
+    },
+    {
+      "id": "study_1_06",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "공부할 때 작은 휴식을 챙겨 봐요."
+    },
+    {
+      "id": "study_1_07",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "배운 내용을 한 줄로 적어 봐요."
+    },
+    {
+      "id": "study_1_08",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "쉬운 문제부터 차근차근 풀어 봐요."
+    },
+    {
+      "id": "study_1_09",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "내일의 공부 계획을 가볍게 세워 봐요."
+    },
+    {
+      "id": "study_1_10",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "좋아하는 과목으로 시작해 보는 건 어때요?"
+    },
+    {
+      "id": "study_2_01",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "오늘은 작은 학습 목표를 세워 봐요."
+    },
+    {
+      "id": "study_2_02",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구와 문제 하나를 함께 풀어 봐요."
+    },
+    {
+      "id": "study_2_03",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "새로운 필기 방법을 시도해 봐요."
+    },
+    {
+      "id": "study_2_04",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "궁금한 것을 질문해 보는 날이에요."
+    },
+    {
+      "id": "study_2_05",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "어제 배운 내용을 떠올려 봐요."
+    },
+    {
+      "id": "study_2_06",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "짧은 독서 시간을 만들어 봐요."
+    },
+    {
+      "id": "study_2_07",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "실수한 문제에서 힌트를 찾아 봐요."
+    },
+    {
+      "id": "study_2_08",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "공부 순서를 바꿔 보는 것도 좋아요."
+    },
+    {
+      "id": "study_2_09",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "나만의 암기법을 만들어 봐요."
+    },
+    {
+      "id": "study_2_10",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "학습 체크리스트를 채워 봐요."
+    },
+    {
+      "id": "study_3_01",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "흥미로운 공부 주제를 발견할지도 몰라요."
+    },
+    {
+      "id": "study_3_02",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "새로운 문제 풀이에 도전해 봐요."
+    },
+    {
+      "id": "study_3_03",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "배운 지식을 생활 속에서 찾아 봐요."
+    },
+    {
+      "id": "study_3_04",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구에게 아는 내용을 설명해 봐요."
+    },
+    {
+      "id": "study_3_05",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "작은 목표를 달성하는 즐거움을 느껴 봐요."
+    },
+    {
+      "id": "study_3_06",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "궁금했던 분야의 영상을 찾아 봐요."
+    },
+    {
+      "id": "study_3_07",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "노트 한 장에 핵심을 정리해 봐요."
+    },
+    {
+      "id": "study_3_08",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "새로운 책의 첫 장을 펼쳐 봐요."
+    },
+    {
+      "id": "study_3_09",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "평소 미뤘던 복습에 도전해 봐요."
+    },
+    {
+      "id": "study_3_10",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "공부에 재미를 더할 방법을 찾아 봐요."
+    },
+    {
+      "id": "study_4_01",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 학습 미션은 새로운 발견이에요!"
+    },
+    {
+      "id": "study_4_02",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "창의적인 공부 아이디어를 떠올려 봐요."
+    },
+    {
+      "id": "study_4_03",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "어려운 문제에 새로운 방법으로 도전해 봐요."
+    },
+    {
+      "id": "study_4_04",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "배움의 즐거움을 친구와 나눠 봐요."
+    },
+    {
+      "id": "study_4_05",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "관심 있는 기술을 직접 체험해 봐요."
+    },
+    {
+      "id": "study_4_06",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나만의 작은 연구를 시작해 봐요."
+    },
+    {
+      "id": "study_4_07",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "공부 목표 하나에 집중해 보는 날이에요."
+    },
+    {
+      "id": "study_4_08",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "새로운 프로젝트를 구상해 봐요."
+    },
+    {
+      "id": "study_4_09",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "배운 내용을 그림으로 표현해 봐요."
+    },
+    {
+      "id": "study_4_10",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "호기심을 따라 새로운 지식을 탐험해 봐요."
+    },
+    {
+      "id": "study_5_01",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 특별 미션은 지식 탐험가 되기!"
+    },
+    {
+      "id": "study_5_02",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "새로운 발명을 상상해 보는 날이에요."
+    },
+    {
+      "id": "study_5_03",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 퀴즈를 만들어 친구에게 내 봐요."
+    },
+    {
+      "id": "study_5_04",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "미래의 꿈을 위한 작은 공부를 시작해 봐요."
+    },
+    {
+      "id": "study_5_05",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "관심 분야의 전문가처럼 질문해 봐요."
+    },
+    {
+      "id": "study_5_06",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘은 지식 보물찾기에 도전해 봐요!"
+    },
+    {
+      "id": "study_5_07",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "새로운 기술로 재미있는 작품을 만들어 봐요."
+    },
+    {
+      "id": "study_5_08",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "배운 것을 연결해 멋진 아이디어를 만들어 봐요."
+    },
+    {
+      "id": "study_5_09",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 발견을 기록해 나만의 백과사전을 만들어 봐요."
+    },
+    {
+      "id": "study_5_10",
+      "category": "study",
+      "category_name": "학업운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "호기심 가득한 하루를 만들어 봐요!"
+    },
+    {
+      "id": "money_1_01",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "오늘은 지갑 속을 정리해 봐요."
+    },
+    {
+      "id": "money_1_02",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "필요한 물건 목록을 만들어 봐요."
+    },
+    {
+      "id": "money_1_03",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "작은 동전도 소중히 챙겨 봐요."
+    },
+    {
+      "id": "money_1_04",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "가지고 있는 물건의 가치를 발견해 봐요."
+    },
+    {
+      "id": "money_1_05",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "충동구매 대신 잠깐 생각해 봐요."
+    },
+    {
+      "id": "money_1_06",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "용돈 기록을 시작해 보는 건 어때요?"
+    },
+    {
+      "id": "money_1_07",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "책상 속 잊었던 물건을 찾아 봐요."
+    },
+    {
+      "id": "money_1_08",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "물건을 아껴 쓰는 하루를 보내 봐요."
+    },
+    {
+      "id": "money_1_09",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "무료로 즐길 수 있는 재미를 찾아 봐요."
+    },
+    {
+      "id": "money_1_10",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "사고 싶은 물건을 천천히 골라 봐요."
+    },
+    {
+      "id": "money_2_01",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "작은 절약 미션에 도전해 봐요."
+    },
+    {
+      "id": "money_2_02",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "용돈 목표를 하나 정해 봐요."
+    },
+    {
+      "id": "money_2_03",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "필요한 것과 원하는 것을 구분해 봐요."
+    },
+    {
+      "id": "money_2_04",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "물건을 재사용할 아이디어를 찾아 봐요."
+    },
+    {
+      "id": "money_2_05",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "간식 예산을 계획해 봐요."
+    },
+    {
+      "id": "money_2_06",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "저금통에 작은 동전을 넣어 봐요."
+    },
+    {
+      "id": "money_2_07",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구와 물건 아끼는 팁을 나눠 봐요."
+    },
+    {
+      "id": "money_2_08",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "구매 전 가격을 비교해 봐요."
+    },
+    {
+      "id": "money_2_09",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "즐거운 무료 취미를 찾아 봐요."
+    },
+    {
+      "id": "money_2_10",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "이번 주 소비를 돌아보는 날이에요."
+    },
+    {
+      "id": "money_3_01",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "소소한 보물을 발견하는 재미를 기대해 봐요."
+    },
+    {
+      "id": "money_3_02",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "알뜰한 선택으로 뿌듯함을 느껴 봐요."
+    },
+    {
+      "id": "money_3_03",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "오래된 물건에 새로운 쓰임을 찾아 봐요."
+    },
+    {
+      "id": "money_3_04",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "저축 목표에 한 걸음 다가가 봐요."
+    },
+    {
+      "id": "money_3_05",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "나만의 용돈 관리표를 만들어 봐요."
+    },
+    {
+      "id": "money_3_06",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "작은 선물을 직접 만들어 보는 건 어때요?"
+    },
+    {
+      "id": "money_3_07",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "가성비 좋은 취미를 찾아 봐요."
+    },
+    {
+      "id": "money_3_08",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "예산 안에서 즐거운 계획을 세워 봐요."
+    },
+    {
+      "id": "money_3_09",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "아끼고 남긴 돈의 활용법을 생각해 봐요."
+    },
+    {
+      "id": "money_3_10",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "오늘은 돈 없이도 즐거운 순간을 찾아 봐요."
+    },
+    {
+      "id": "money_4_01",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 미션은 알뜰한 쇼핑 탐험가!"
+    },
+    {
+      "id": "money_4_02",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나만의 저축 챌린지를 시작해 봐요."
+    },
+    {
+      "id": "money_4_03",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "쓸모 있는 물건을 발견하는 즐거움을 누려 봐요."
+    },
+    {
+      "id": "money_4_04",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "미래에 사고 싶은 물건의 계획을 세워 봐요."
+    },
+    {
+      "id": "money_4_05",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "작은 절약 아이디어를 친구에게 소개해 봐요."
+    },
+    {
+      "id": "money_4_06",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "집에 있는 재료로 멋진 소품을 만들어 봐요."
+    },
+    {
+      "id": "money_4_07",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "용돈 관리 게임을 만들어 보는 건 어때요?"
+    },
+    {
+      "id": "money_4_08",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "돈의 가치를 배우는 재미있는 질문을 찾아 봐요."
+    },
+    {
+      "id": "money_4_09",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘은 현명한 소비 계획을 완성해 봐요."
+    },
+    {
+      "id": "money_4_10",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나만의 보물 목록을 작성해 봐요."
+    },
+    {
+      "id": "money_5_01",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 특별 미션은 저축왕 도전!"
+    },
+    {
+      "id": "money_5_02",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "상상 속 가게의 사장이 되어 봐요."
+    },
+    {
+      "id": "money_5_03",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 멋진 상품을 기획해 봐요."
+    },
+    {
+      "id": "money_5_04",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "작은 아이디어를 가치 있는 작품으로 바꿔 봐요."
+    },
+    {
+      "id": "money_5_05",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "미래의 용돈 목표를 멋진 카드로 만들어 봐요."
+    },
+    {
+      "id": "money_5_06",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "친구와 재미있는 절약 게임을 해 봐요."
+    },
+    {
+      "id": "money_5_07",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "돈으로 살 수 없는 소중한 것을 찾아 봐요."
+    },
+    {
+      "id": "money_5_08",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "상상 속 백만 원의 사용 계획을 세워 봐요."
+    },
+    {
+      "id": "money_5_09",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 경제 퀴즈를 만들어 봐요."
+    },
+    {
+      "id": "money_5_10",
+      "category": "money",
+      "category_name": "재물운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 보물은 기발한 아이디어예요!"
+    },
+    {
+      "id": "friendship_1_01",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "친구에게 가볍게 인사해 봐요."
+    },
+    {
+      "id": "friendship_1_02",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "혼자만의 시간도 즐겨 봐요."
+    },
+    {
+      "id": "friendship_1_03",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "친구의 이야기를 천천히 들어 봐요."
+    },
+    {
+      "id": "friendship_1_04",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "고마웠던 순간을 떠올려 봐요."
+    },
+    {
+      "id": "friendship_1_05",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "함께 웃었던 추억을 생각해 봐요."
+    },
+    {
+      "id": "friendship_1_06",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "친구에게 편안한 하루를 응원해 줘요."
+    },
+    {
+      "id": "friendship_1_07",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "서로 다른 취향을 존중해 봐요."
+    },
+    {
+      "id": "friendship_1_08",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "작은 친절을 실천해 봐요."
+    },
+    {
+      "id": "friendship_1_09",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "친구에게 부담 없는 안부를 전해 봐요."
+    },
+    {
+      "id": "friendship_1_10",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "나 자신에게도 좋은 친구가 되어 봐요."
+    },
+    {
+      "id": "friendship_2_01",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구와 좋아하는 음악을 이야기해 봐요."
+    },
+    {
+      "id": "friendship_2_02",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "함께할 수 있는 짧은 놀이를 찾아 봐요."
+    },
+    {
+      "id": "friendship_2_03",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구의 장점을 하나 떠올려 봐요."
+    },
+    {
+      "id": "friendship_2_04",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "먼저 웃으며 인사를 건네 봐요."
+    },
+    {
+      "id": "friendship_2_05",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구와 재미있는 질문을 주고받아 봐요."
+    },
+    {
+      "id": "friendship_2_06",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "서로의 관심사를 물어 봐요."
+    },
+    {
+      "id": "friendship_2_07",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구에게 고맙다는 말을 전해 봐요."
+    },
+    {
+      "id": "friendship_2_08",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "함께 보고 싶은 영상을 추천해 봐요."
+    },
+    {
+      "id": "friendship_2_09",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "친구와 작은 목표를 세워 봐요."
+    },
+    {
+      "id": "friendship_2_10",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "새로운 친구에게도 인사해 봐요."
+    },
+    {
+      "id": "friendship_3_01",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구와 새로운 취미를 이야기해 봐요."
+    },
+    {
+      "id": "friendship_3_02",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "즐거운 추억을 하나 만들어 봐요."
+    },
+    {
+      "id": "friendship_3_03",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구와 함께 퀴즈를 풀어 봐요."
+    },
+    {
+      "id": "friendship_3_04",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "서로의 꿈을 이야기해 보는 날이에요."
+    },
+    {
+      "id": "friendship_3_05",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구에게 재미있는 이야기를 들려줘요."
+    },
+    {
+      "id": "friendship_3_06",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "함께 좋아하는 게임을 찾아 봐요."
+    },
+    {
+      "id": "friendship_3_07",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구와 아이디어를 나눠 봐요."
+    },
+    {
+      "id": "friendship_3_08",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "작은 도움을 주고받는 즐거움을 느껴 봐요."
+    },
+    {
+      "id": "friendship_3_09",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "친구와 즐거운 산책을 계획해 봐요."
+    },
+    {
+      "id": "friendship_3_10",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "새로운 대화 주제를 발견해 봐요."
+    },
+    {
+      "id": "friendship_4_01",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 미션은 친구와 웃음 만들기!"
+    },
+    {
+      "id": "friendship_4_02",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "친구와 새로운 놀이를 발명해 봐요."
+    },
+    {
+      "id": "friendship_4_03",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "서로에게 응원 메시지를 만들어 줘요."
+    },
+    {
+      "id": "friendship_4_04",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "함께 작은 프로젝트를 구상해 봐요."
+    },
+    {
+      "id": "friendship_4_05",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "친구와 협동 미션에 도전해 봐요."
+    },
+    {
+      "id": "friendship_4_06",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "서로의 재능을 소개하는 시간을 가져 봐요."
+    },
+    {
+      "id": "friendship_4_07",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "친구와 추억의 이야기를 나눠 봐요."
+    },
+    {
+      "id": "friendship_4_08",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "함께 새로운 장소를 상상해 봐요."
+    },
+    {
+      "id": "friendship_4_09",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "친구에게 재미있는 별명 대신 별자리 캐릭터를 만들어 줘요."
+    },
+    {
+      "id": "friendship_4_10",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "서로의 아이디어를 모아 봐요."
+    },
+    {
+      "id": "friendship_5_01",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 특별 미션은 우정 탐험대!"
+    },
+    {
+      "id": "friendship_5_02",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "친구와 상상 속 모험 이야기를 만들어 봐요."
+    },
+    {
+      "id": "friendship_5_03",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "함께 웃을 수 있는 퀴즈 대회를 열어 봐요."
+    },
+    {
+      "id": "friendship_5_04",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "친구와 멋진 팀 이름을 만들어 봐요."
+    },
+    {
+      "id": "friendship_5_05",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "서로에게 행운 카드를 선물해 봐요."
+    },
+    {
+      "id": "friendship_5_06",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "친구와 미래의 발명품을 상상해 봐요."
+    },
+    {
+      "id": "friendship_5_07",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "함께 즐길 새로운 게임 규칙을 만들어 봐요."
+    },
+    {
+      "id": "friendship_5_08",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "친구와 행복한 순간을 기록해 봐요."
+    },
+    {
+      "id": "friendship_5_09",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "모두가 참여할 수 있는 놀이를 기획해 봐요."
+    },
+    {
+      "id": "friendship_5_10",
+      "category": "friendship",
+      "category_name": "친구운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 보너스 미션은 따뜻한 응원 나누기!"
+    },
+    {
+      "id": "romance_1_01",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "오늘은 나만의 편안한 시간을 즐겨 봐요."
+    },
+    {
+      "id": "romance_1_02",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "좋아하는 음악으로 기분을 바꿔 봐요."
+    },
+    {
+      "id": "romance_1_03",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "소중한 사람에게 안부를 전해 봐요."
+    },
+    {
+      "id": "romance_1_04",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "나의 취향을 천천히 알아가는 날이에요."
+    },
+    {
+      "id": "romance_1_05",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "마음을 표현할 때는 서두르지 않아도 좋아요."
+    },
+    {
+      "id": "romance_1_06",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "다른 사람의 마음도 존중해 봐요."
+    },
+    {
+      "id": "romance_1_07",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "좋아하는 이야기 속 설렘을 만나 봐요."
+    },
+    {
+      "id": "romance_1_08",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "편안한 대화를 즐겨 봐요."
+    },
+    {
+      "id": "romance_1_09",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "자신에게 따뜻한 말을 건네 봐요."
+    },
+    {
+      "id": "romance_1_10",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "혼자서도 즐거운 하루를 만들어 봐요."
+    },
+    {
+      "id": "romance_2_01",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "따뜻한 인사를 건네 보는 건 어때요?"
+    },
+    {
+      "id": "romance_2_02",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "좋아하는 노래를 추천해 봐요."
+    },
+    {
+      "id": "romance_2_03",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "상대방의 취향을 존중해 봐요."
+    },
+    {
+      "id": "romance_2_04",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "편안한 관심 표현을 생각해 봐요."
+    },
+    {
+      "id": "romance_2_05",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "설레는 영화 한 편을 골라 봐요."
+    },
+    {
+      "id": "romance_2_06",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "소중한 사람에게 감사 인사를 해 봐요."
+    },
+    {
+      "id": "romance_2_07",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "서로의 이야기를 듣는 즐거움을 느껴 봐요."
+    },
+    {
+      "id": "romance_2_08",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "나에게 어울리는 응원 문구를 만들어 봐요."
+    },
+    {
+      "id": "romance_2_09",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "기분 좋은 대화 주제를 찾아 봐요."
+    },
+    {
+      "id": "romance_2_10",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "마음을 전하는 다양한 방법을 생각해 봐요."
+    },
+    {
+      "id": "romance_3_01",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "오늘은 따뜻한 대화를 즐겨 봐요."
+    },
+    {
+      "id": "romance_3_02",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "좋아하는 사람과 공통 관심사를 이야기해 봐요."
+    },
+    {
+      "id": "romance_3_03",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "작은 배려의 즐거움을 발견해 봐요."
+    },
+    {
+      "id": "romance_3_04",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "설렘을 담은 음악 목록을 만들어 봐요."
+    },
+    {
+      "id": "romance_3_05",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "소중한 사람에게 응원 메시지를 보내 봐요."
+    },
+    {
+      "id": "romance_3_06",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "상상 속 낭만적인 여행지를 골라 봐요."
+    },
+    {
+      "id": "romance_3_07",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "좋아하는 캐릭터의 이야기를 떠올려 봐요."
+    },
+    {
+      "id": "romance_3_08",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "서로 편안한 대화를 이어가는 방법을 생각해 봐요."
+    },
+    {
+      "id": "romance_3_09",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "마음을 표현하는 귀여운 그림을 그려 봐요."
+    },
+    {
+      "id": "romance_3_10",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "기분 좋은 추억을 하나 떠올려 봐요."
+    },
+    {
+      "id": "romance_4_01",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 미션은 따뜻한 마음 나누기!"
+    },
+    {
+      "id": "romance_4_02",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "설렘 가득한 가상의 이야기 제목을 만들어 봐요."
+    },
+    {
+      "id": "romance_4_03",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "좋아하는 사람에게 부담 없는 응원을 건네 봐요."
+    },
+    {
+      "id": "romance_4_04",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나만의 로맨스 영화 포스터를 상상해 봐요."
+    },
+    {
+      "id": "romance_4_05",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "소중한 사람과 즐거운 대화 주제를 골라 봐요."
+    },
+    {
+      "id": "romance_4_06",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "따뜻한 문장 하나를 카드에 적어 봐요."
+    },
+    {
+      "id": "romance_4_07",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "상상 속 별빛 산책을 떠올려 봐요."
+    },
+    {
+      "id": "romance_4_08",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "좋아하는 이야기의 행복한 결말을 만들어 봐요."
+    },
+    {
+      "id": "romance_4_09",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "서로를 존중하는 멋진 관계를 상상해 봐요."
+    },
+    {
+      "id": "romance_4_10",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나의 마음을 표현하는 색을 골라 봐요."
+    },
+    {
+      "id": "romance_5_01",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 특별 미션은 설렘 카드 만들기!"
+    },
+    {
+      "id": "romance_5_02",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "상상 속 로맨스 주인공의 하루를 써 봐요."
+    },
+    {
+      "id": "romance_5_03",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "별빛을 담은 가상의 편지를 만들어 봐요."
+    },
+    {
+      "id": "romance_5_04",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 행복한 만남 이야기를 상상해 봐요."
+    },
+    {
+      "id": "romance_5_05",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "좋아하는 사람에게 전할 응원 문구를 만들어 봐요."
+    },
+    {
+      "id": "romance_5_06",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "설렘을 표현하는 재미있는 캐릭터를 그려 봐요."
+    },
+    {
+      "id": "romance_5_07",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "소중한 순간을 담을 가상의 사진첩을 기획해 봐요."
+    },
+    {
+      "id": "romance_5_08",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "행복한 관계를 위한 약속을 생각해 봐요."
+    },
+    {
+      "id": "romance_5_09",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 테마곡을 직접 골라 봐요."
+    },
+    {
+      "id": "romance_5_10",
+      "category": "romance",
+      "category_name": "연애운",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 보너스는 나와 타인을 아끼는 마음이에요!"
+    },
+    {
+      "id": "luck_1_01",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "작은 즐거움을 하나 찾아 봐요."
+    },
+    {
+      "id": "luck_1_02",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "하늘을 잠깐 바라보는 건 어때요?"
+    },
+    {
+      "id": "luck_1_03",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "좋아하는 음료로 기분을 전환해 봐요."
+    },
+    {
+      "id": "luck_1_04",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "평소 지나치던 풍경을 살펴 봐요."
+    },
+    {
+      "id": "luck_1_05",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "여유로운 시간을 만들어 봐요."
+    },
+    {
+      "id": "luck_1_06",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "오늘 좋았던 일을 한 가지 적어 봐요."
+    },
+    {
+      "id": "luck_1_07",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "편안한 음악을 들어 봐요."
+    },
+    {
+      "id": "luck_1_08",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "작은 목표 하나를 선택해 봐요."
+    },
+    {
+      "id": "luck_1_09",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "가벼운 스트레칭으로 시작해 봐요."
+    },
+    {
+      "id": "luck_1_10",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 60,
+      "max_score": 69,
+      "band": "여유",
+      "message": "나만의 휴식 시간을 챙겨 봐요."
+    },
+    {
+      "id": "luck_2_01",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "새로운 색상의 소품을 골라 봐요."
+    },
+    {
+      "id": "luck_2_02",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "평소와 다른 길의 풍경을 상상해 봐요."
+    },
+    {
+      "id": "luck_2_03",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "재미있는 사진을 한 장 찍어 봐요."
+    },
+    {
+      "id": "luck_2_04",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "좋아하는 간식을 즐겨 봐요."
+    },
+    {
+      "id": "luck_2_05",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "작은 호기심을 따라가 봐요."
+    },
+    {
+      "id": "luck_2_06",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "오늘의 기분을 그림으로 표현해 봐요."
+    },
+    {
+      "id": "luck_2_07",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "재미있는 단어를 하나 찾아 봐요."
+    },
+    {
+      "id": "luck_2_08",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "가벼운 도전을 하나 정해 봐요."
+    },
+    {
+      "id": "luck_2_09",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "나에게 응원 메시지를 써 봐요."
+    },
+    {
+      "id": "luck_2_10",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 70,
+      "max_score": 79,
+      "band": "소소한 즐거움",
+      "message": "즐거운 순간을 기억해 봐요."
+    },
+    {
+      "id": "luck_3_01",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "오늘의 행운 미션은 새로운 발견이에요."
+    },
+    {
+      "id": "luck_3_02",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "평소와 다른 취미를 체험해 봐요."
+    },
+    {
+      "id": "luck_3_03",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "재미있는 아이디어를 메모해 봐요."
+    },
+    {
+      "id": "luck_3_04",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "좋아하는 장소를 떠올려 봐요."
+    },
+    {
+      "id": "luck_3_05",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "작은 모험을 계획해 봐요."
+    },
+    {
+      "id": "luck_3_06",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "나만의 행운 아이템을 골라 봐요."
+    },
+    {
+      "id": "luck_3_07",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "즐거운 이야기를 하나 만들어 봐요."
+    },
+    {
+      "id": "luck_3_08",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "새로운 음악 장르를 탐험해 봐요."
+    },
+    {
+      "id": "luck_3_09",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "일상 속 멋진 장면을 찾아 봐요."
+    },
+    {
+      "id": "luck_3_10",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 80,
+      "max_score": 89,
+      "band": "좋음",
+      "message": "오늘을 특별하게 만들 작은 행동을 골라 봐요."
+    },
+    {
+      "id": "luck_4_01",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘은 상상력 탐험에 도전해 봐요!"
+    },
+    {
+      "id": "luck_4_02",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "새로운 게임의 규칙을 만들어 봐요."
+    },
+    {
+      "id": "luck_4_03",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 테마 색으로 그림을 그려 봐요."
+    },
+    {
+      "id": "luck_4_04",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "가상의 보물 지도를 만들어 봐요."
+    },
+    {
+      "id": "luck_4_05",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "나만의 행운 주문을 지어 봐요."
+    },
+    {
+      "id": "luck_4_06",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "재미있는 미션을 친구와 나눠 봐요."
+    },
+    {
+      "id": "luck_4_07",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "상상 속 여행 계획을 세워 봐요."
+    },
+    {
+      "id": "luck_4_08",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "새로운 작품의 제목을 만들어 봐요."
+    },
+    {
+      "id": "luck_4_09",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "오늘의 기분을 캐릭터로 표현해 봐요."
+    },
+    {
+      "id": "luck_4_10",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 90,
+      "max_score": 94,
+      "band": "매우 좋음",
+      "message": "작은 성공을 기념하는 시간을 가져 봐요."
+    },
+    {
+      "id": "luck_5_01",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 특별 미션은 행운 보물찾기!"
+    },
+    {
+      "id": "luck_5_02",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "상상 속 행운의 문을 열어 봐요."
+    },
+    {
+      "id": "luck_5_03",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 슈퍼히어로 이름을 만들어 봐요."
+    },
+    {
+      "id": "luck_5_04",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "기발한 발명품을 상상해 보는 날이에요."
+    },
+    {
+      "id": "luck_5_05",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 즐거움을 멋진 카드에 담아 봐요."
+    },
+    {
+      "id": "luck_5_06",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "상상 속 세계의 탐험대장이 되어 봐요."
+    },
+    {
+      "id": "luck_5_07",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "나만의 특별한 축제를 기획해 봐요."
+    },
+    {
+      "id": "luck_5_08",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 행운을 주제로 짧은 만화를 그려 봐요."
+    },
+    {
+      "id": "luck_5_09",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "미래의 나에게 응원 편지를 써 봐요."
+    },
+    {
+      "id": "luck_5_10",
+      "category": "luck",
+      "category_name": "행운지수",
+      "min_score": 95,
+      "max_score": 100,
+      "band": "특별한 행운",
+      "message": "오늘의 보너스 미션은 즐거움 나누기!"
+    }
+  ],
+  "lucky_colors": [
+    {
+      "name": "빨강",
+      "hex": "#EF4444"
+    },
+    {
+      "name": "주황",
+      "hex": "#F97316"
+    },
+    {
+      "name": "노랑",
+      "hex": "#EAB308"
+    },
+    {
+      "name": "초록",
+      "hex": "#22C55E"
+    },
+    {
+      "name": "민트",
+      "hex": "#2DD4BF"
+    },
+    {
+      "name": "하늘",
+      "hex": "#38BDF8"
+    },
+    {
+      "name": "파랑",
+      "hex": "#2563EB"
+    },
+    {
+      "name": "남색",
+      "hex": "#3730A3"
+    },
+    {
+      "name": "보라",
+      "hex": "#9333EA"
+    },
+    {
+      "name": "분홍",
+      "hex": "#EC4899"
+    },
+    {
+      "name": "흰색",
+      "hex": "#FFFFFF"
+    },
+    {
+      "name": "검정",
+      "hex": "#171717"
+    },
+    {
+      "name": "회색",
+      "hex": "#9CA3AF"
+    },
+    {
+      "name": "갈색",
+      "hex": "#92400E"
+    },
+    {
+      "name": "연두",
+      "hex": "#84CC16"
+    }
+  ],
+  "lucky_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "lucky_items": [
+    "연필",
+    "노트",
+    "헤드폰",
+    "책갈피",
+    "키링",
+    "텀블러",
+    "운동화",
+    "모자",
+    "스티커",
+    "책",
+    "손목시계",
+    "필통",
+    "지우개",
+    "색연필",
+    "우산",
+    "가방",
+    "물병",
+    "포스트잇",
+    "달력",
+    "카메라",
+    "쿠션",
+    "양말",
+    "손수건",
+    "카드",
+    "퍼즐",
+    "주사위",
+    "돋보기",
+    "나침반",
+    "손전등",
+    "게임 컨트롤러"
+  ],
+  "characters": [
+    "별빛 탐험가",
+    "황금빛 모험가",
+    "숲속 마법사",
+    "구름 항해사",
+    "달빛 기사",
+    "무지개 발명가",
+    "시간 여행자",
+    "보물 지도 제작자",
+    "우주 정원사",
+    "바람의 음악가",
+    "빛의 화가",
+    "꿈의 건축가",
+    "은하수 요리사",
+    "초록 수호자",
+    "별자리 연구원",
+    "파도 서퍼",
+    "눈꽃 조각가",
+    "태양 배달부",
+    "로봇 친구",
+    "행운 우체부"
+  ]
+}
