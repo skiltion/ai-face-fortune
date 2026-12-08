@@ -126,7 +126,7 @@ function renderHeader() {
 function renderFooter() {
   return `<footer class="site-footer">
     <div class="footer-brand">FACEPLAY <span>·</span> AI LUCK LAB</div>
-    <p>얼굴 측정은 시각화 체험이며, 운세와 진로 추천은 얼굴 특징과 관계없는 가상 콘텐츠입니다.</p>
+    <p>얼굴 측정값은 공개된 오락용 계산 규칙에만 반영되며, 운명·성격·능력을 과학적으로 예측하지 않습니다.</p>
     <a href="${SCHOOL_URL}" target="_blank" rel="noopener noreferrer">세명컴퓨터고등학교 홈페이지 ↗</a>
   </footer>`;
 }
@@ -140,8 +140,8 @@ function renderHome() {
     <section class="hero-section">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> 나를 알아보는 즐거운 AI 체험</div>
-        <h1>얼굴을 읽고,<br /><em>행운을 열어봐!</em></h1>
-        <p class="hero-description">AI가 얼굴의 특징점을 실시간으로 찾아 측정해요.<br />측정이 끝나면 얼굴과 관계없는 랜덤 운세와<br class="desktop-only" /> 나의 미래 캐릭터를 만나볼 수 있어요.</p>
+        <h1>얼굴을 읽고,<br /><em>나만의 점수를 확인해!</em></h1>
+        <p class="hero-description">AI가 얼굴의 특징점을 실시간으로 측정해요.<br />분석 데이터를 정해진 계산 기준에 적용해<br class="desktop-only" /> 가상 운세 점수를 만들고 미래 캐릭터도 탐색해요.</p>
         <div class="hero-actions">
           <button class="button button-primary button-large" data-action="start-camera" ${state.data ? '' : 'disabled'}>
             ${loading}<span>${state.data ? '카메라로 시작하기' : '데이터 준비 중'}</span><b>→</b>
@@ -175,7 +175,7 @@ function renderHome() {
           </div>
           <div class="art-footer"><span>REAL-TIME LANDMARKS</span><span class="art-signal"><i></i><i></i><i></i><i></i><i></i></span></div>
         </div>
-        <div class="floating-chip chip-top"><span>✦</span> 오늘의 행운 도착!</div>
+        <div class="floating-chip chip-top"><span>✦</span> 분석 결과 준비 완료!</div>
         <div class="floating-chip chip-bottom"><span class="chip-dot"></span> ON-DEVICE ANALYSIS</div>
       </div>
     </section>
@@ -185,7 +185,7 @@ function renderHome() {
       <div class="step-grid">
         <article class="step-card"><span class="step-number">01</span><div class="step-icon icon-camera">◉</div><h3>얼굴 인식</h3><p>카메라를 켜고 화면 안에 얼굴을 맞춰요. 실시간 특징점이 얼굴 위에 표시돼요.</p></article>
         <article class="step-card"><span class="step-number">02</span><div class="step-icon icon-scan">⌁</div><h3>특징 데이터 분석</h3><p>얼굴 비율과 눈·코·입 위치, 표정 움직임 계수를 실제 모델 출력으로 측정해요.</p></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-icon icon-star">✧</div><h3>가상 운세 확인</h3><p>측정값과 무관하게 무작위로 생성된 오늘의 운세와 행운 아이템을 확인해요.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon icon-star">✧</div><h3>가상 운세 점수 계산</h3><p>실제 측정값을 항목별 가중치 기준에 적용해 60~100점으로 환산해요.</p></article>
         <article class="step-card"><span class="step-number">04</span><div class="step-icon icon-rocket">↗</div><h3>미래 캐릭터 탐색</h3><p>관심사를 선택하거나 랜덤으로 캐릭터를 만나고 6개 학과를 둘러봐요.</p></article>
       </div>
       <div class="home-bottom-note"><span>ⓘ</span><p><strong>안심하고 체험하세요.</strong> 얼굴 사진과 특징점은 저장하거나 앱 서버로 전송하지 않아요. 운세와 진로 콘텐츠는 재미를 위한 가상 결과예요.</p><span class="data-mini">${escapeHtml(datasetInfo)}</span></div>
@@ -235,7 +235,7 @@ function renderAnalysisPage() {
     ['01', '얼굴 특징점 정렬', '478개 랜드마크 좌표 추적'],
     ['02', '얼굴 비율 계산', '눈·코·입의 거리와 비율 측정'],
     ['03', '표정 움직임 추출', '52개 블렌드셰이프 계수 확인'],
-    ['04', '가상 운세 준비', '얼굴 측정과 분리된 무작위 결과 생성']
+    ['04', '운세 점수 계산', '실제 측정값을 항목별 가중치 기준으로 환산']
   ];
   return `<main class="page-wrap app-page analysis-page">
     <div class="page-title-row"><div><span class="section-kicker">STEP 02 — FEATURE ANALYSIS</span><h1>얼굴 특징을 분석하고 있어요</h1><p>카메라 영상에서 측정되는 수치를 실시간으로 확인해 보세요.</p></div><div class="step-pill active"><b>02</b><span>ANALYZING</span></div></div>
@@ -248,10 +248,10 @@ function renderAnalysisPage() {
       <aside class="panel analysis-steps-panel"><div class="panel-heading"><div><span class="panel-index">ANALYSIS FLOW</span><h2>분석 단계</h2></div><span class="step-count">04 STAGES</span></div>
         <div class="analysis-step-list">${steps.map((item, index) => `<div class="analysis-step" data-analysis-step="${index}"><span class="analysis-step-number">${item[0]}</span><div><strong>${item[1]}</strong><small>${item[2]}</small></div><span class="analysis-step-state">대기</span></div>`).join('')}</div>
         <div class="analysis-live-metrics"><div class="mini-section-heading"><span>LIVE MEASUREMENTS</span><i></i></div><div class="metric-list compact-metric-list" id="analysis-metrics">${renderMetricCards(state.metrics, true)}</div></div>
-        <div class="analysis-disclaimer">※ 측정한 얼굴 특징은 운세 생성 및 학과 선택에 사용하지 않습니다.</div>
+        <div class="analysis-disclaimer">※ 측정값은 오락용 점수 계산에만 반영됩니다. 이 규칙은 실제 운명·성격·능력을 예측하는 과학적 기준이 아닙니다.</div>
       </aside>
     </div>
-    <div class="analysis-cancel-row"><span>분석이 완료되면 자동으로 가상 운세 결과가 나타납니다.</span><button class="text-button" data-action="abort-analysis">분석 취소</button></div>
+    <div class="analysis-cancel-row"><span>분석이 완료되면 측정값에 따른 점수와 계산 기준을 확인할 수 있습니다.</span><button class="text-button" data-action="abort-analysis">분석 취소</button></div>
   </main>${renderFooter()}`;
 }
 
@@ -262,20 +262,20 @@ function renderFortuneResult() {
   const restoredNotice = state.notice ? `<div class="notice-banner restored-banner"><span>✓</span><div>${escapeHtml(state.notice)}</div></div>` : '';
   return `<main class="page-wrap app-page result-page">
     ${restoredNotice}
-    <div class="result-intro"><div><span class="section-kicker">STEP 03 — YOUR LUCKY MOMENT</span><h1>오늘의 가상 운세가 도착했어요!</h1><p>얼굴 분석 체험 완료 · 운세는 측정값과 무관하게 무작위로 생성됐어요.</p></div><div class="result-stamp"><span>YOUR</span><strong>LUCK</strong><i>✦</i></div></div>
+    <div class="result-intro"><div><span class="section-kicker">STEP 03 — DATA-BASED SCORE</span><h1>측정 데이터로 점수를 계산했어요!</h1><p>실제 얼굴 측정값을 사전에 정한 가중치 규칙으로 환산한 오락용 결과예요.</p></div><div class="result-stamp"><span>YOUR</span><strong>SCORE</strong><i>✦</i></div></div>
     <div class="result-layout">
       <section class="result-main">
         <div class="panel fortune-panel" id="fortune-card">
-          <div class="fortune-card-top"><div><span class="panel-index">TODAY'S FORTUNE</span><h2>오늘의 행운 리포트</h2></div><span class="fortune-sparkle">✳</span></div>
-          <div class="fortune-highlight"><div class="highlight-label">오늘 가장 높은 운세</div><div class="highlight-content"><strong>${escapeHtml(topScore.category)}</strong><span>${topScore.score}<small> / 100</small></span></div><p>${escapeHtml(topScore.message)}</p></div>
+          <div class="fortune-card-top"><div><span class="panel-index">DATA-BASED FORTUNE</span><h2>나의 가상 운세 리포트</h2></div><span class="fortune-sparkle">✳</span></div>
+          <div class="fortune-highlight"><div class="highlight-label">측정 데이터 기준 가장 높은 점수</div><div class="highlight-content"><strong>${escapeHtml(topScore.category)}</strong><span>${topScore.score}<small> / 100</small></span></div><p>${escapeHtml(topScore.message)}</p></div>
           <div class="fortune-score-list">${fortune.results.map((item, index) => `<article class="fortune-score-row"><div class="score-row-index">0${index + 1}</div><div class="score-row-copy"><div class="score-row-title"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.band)}</span></div><p>${escapeHtml(item.message)}</p><div class="score-track"><span style="width:${item.score}%"></span></div></div><div class="score-number">${item.score}<small>점</small></div></article>`).join('')}</div>
-          <div class="lucky-strip"><div class="lucky-item lucky-color"><span class="lucky-icon" style="--lucky-color:${escapeHtml(fortune.color.hex)}"></span><div><small>행운의 색상</small><strong>${escapeHtml(fortune.color.name)}</strong></div></div><div class="lucky-item"><span class="lucky-icon lucky-number-icon">#</span><div><small>행운의 숫자</small><strong>${escapeHtml(fortune.number)}</strong></div></div><div class="lucky-item"><span class="lucky-icon lucky-object-icon">✧</span><div><small>행운의 아이템</small><strong>${escapeHtml(fortune.item)}</strong></div></div><div class="lucky-item"><span class="lucky-icon lucky-character-icon">✦</span><div><small>오늘의 랜덤 캐릭터</small><strong>${escapeHtml(fortune.character)}</strong></div></div></div>
+          <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>각 측정값을 정해진 범위로 0~1 정규화한 뒤, 아래 항목별 가중치를 적용해 평균을 계산하고 60~100점으로 환산합니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
           <div class="fortune-notice">ⓘ ${escapeHtml(fortune.notice)}</div>
         </div>
-        <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 특징값이에요. 운세 점수와 연결되지 않으며, 성격이나 능력을 뜻하지 않아요.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
+        <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 실제 특징값입니다. 위 점수는 이 값을 내부 가중치 규칙으로 환산했지만, 성격·능력·실제 운명을 뜻하지 않습니다.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
         <div class="result-actions"><button class="button button-primary button-large" data-action="open-career">나의 미래 캐릭터 알아보기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button></div>
       </section>
-      <aside class="result-aside"><section class="panel qr-panel"><div class="qr-heading"><span class="panel-index">SHARE YOUR LUCK</span><h3>결과를 QR로 간직해요</h3><p>QR을 스캔하면 이 가상 운세를 다시 확인할 수 있어요.</p></div><div class="qr-frame"><img id="qr-image" alt="가상 운세 복원 QR 코드" /><span class="qr-loading">QR 생성 중</span></div><span class="qr-caption">얼굴 사진·좌표·개인정보는 QR에 포함되지 않아요.</span><button class="text-button copy-link-button" data-action="copy-fortune-link">결과 링크 복사 ↗</button></section>
+      <aside class="result-aside"><section class="panel qr-panel"><div class="qr-heading"><span class="panel-index">SAVE YOUR RESULT</span><h3>결과를 QR로 간직해요</h3><p>QR을 스캔하면 측정 데이터로 계산한 점수를 다시 확인할 수 있어요.</p></div><div class="qr-frame"><img id="qr-image" alt="가상 운세 복원 QR 코드" /><span class="qr-loading">QR 생성 중</span></div><span class="qr-caption">얼굴 사진·좌표·개인정보는 QR에 포함되지 않아요.</span><button class="text-button copy-link-button" data-action="copy-fortune-link">결과 링크 복사 ↗</button></section>
         <section class="panel privacy-mini-card"><span class="privacy-icon">⌑</span><strong>데이터는 내 기기에서</strong><p>카메라는 결과 화면으로 이동하면 자동으로 종료돼요. 측정값도 서버에 저장하지 않아요.</p></section>
       </aside>
     </div>
@@ -714,7 +714,7 @@ function updateAnalysisProgress() {
   if (percent) percent.textContent = String(progress);
   if (bar) bar.style.width = `${progress}%`;
   const stageIndex = progress < 25 ? 0 : progress < 50 ? 1 : progress < 76 ? 2 : 3;
-  const stageLabel = ['특징점 추적 중', '비율 계산 중', '표정 계수 분석 중', '가상 운세 준비 중'][stageIndex];
+  const stageLabel = ['특징점 추적 중', '비율 계산 중', '표정 계수 분석 중', '점수 기준 적용 중'][stageIndex];
   const stageLabelNode = $('#analysis-stage-label');
   if (stageLabelNode) stageLabelNode.textContent = stageLabel;
   $$('[data-analysis-step]').forEach((node, index) => {
@@ -734,8 +734,16 @@ function finishAnalysis() {
     return;
   }
   state.faceStats = { ...state.metrics };
-  // 운세 생성은 공통 예제 함수 그대로 수행하며 얼굴 측정값을 입력하지 않습니다.
-  state.fortune = createFortune(state.data.fortune);
+  try {
+    state.fortune = createFortune(state.data.fortune, state.faceStats);
+  } catch (error) {
+    console.error('점수 계산 실패:', error);
+    state.view = 'camera';
+    render();
+    startFaceLoop();
+    showToast(error.message || '측정 데이터가 부족해 점수를 계산하지 못했어요.');
+    return;
+  }
   state.career = null;
   releaseCameraResources();
   state.view = 'result';
@@ -798,7 +806,7 @@ function decodeBase64Url(value) {
 }
 
 function createSharePayload(kind) {
-  const payload = { v: 1, fortune: state.fortune };
+  const payload = { v: 2, fortune: state.fortune };
   if (kind === 'career' && state.career) payload.career = state.career;
   // 얼굴 이미지, 특징점 좌표, 측정 수치는 QR payload에 넣지 않습니다.
   return payload;
@@ -844,7 +852,7 @@ function restoreFromHash() {
   try {
     const payload = JSON.parse(decodeBase64Url(encoded));
     const restored = payload?.fortune;
-    const validFortune = payload?.v === 1 && Array.isArray(restored?.results) && restored.results.length === state.data.fortune.categories.length && restored.results.every((item) => typeof item.category === 'string' && Number.isFinite(item.score) && item.score >= 60 && item.score <= 100 && typeof item.band === 'string' && typeof item.message === 'string') && typeof restored.color?.name === 'string' && typeof restored.color?.hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(restored.color.hex) && (typeof restored.number === 'string' || typeof restored.number === 'number') && typeof restored.item === 'string' && typeof restored.character === 'string';
+    const validFortune = payload?.v === 2 && Array.isArray(restored?.results) && restored.results.length === state.data.fortune.categories.length && restored.results.every((item) => typeof item.category === 'string' && Number.isFinite(item.score) && item.score >= 60 && item.score <= 100 && typeof item.band === 'string' && typeof item.message === 'string' && typeof item.basis === 'string') && typeof restored.notice === 'string';
     if (!validFortune) throw new Error('QR 결과 형식이 올바르지 않습니다.');
     state.fortune = restored;
     if (payload.career?.departmentId && getDepartment(payload.career.departmentId)) {
@@ -934,9 +942,9 @@ async function downloadFortuneCard() {
   canvas.width = 1400;
   canvas.height = 1900;
   const ctx = canvas.getContext('2d');
-  drawBaseCard(ctx, canvas, 'FACEPLAY  /  AI LUCK LAB', '오늘의 가상 운세', '얼굴 특징과 무관하게 무작위로 생성된 재미 콘텐츠입니다.');
+  drawBaseCard(ctx, canvas, 'FACEPLAY  /  DATA SCORE LAB', '나의 가상 운세 점수', '얼굴 측정값을 가중치 규칙으로 환산한 오락용 결과입니다.');
   roundedRect(ctx, 68, 310, 1264, 1470, 38, '#ffffff');
-  ctx.fillStyle = '#667085'; ctx.font = '700 22px Arial'; ctx.fillText('YOUR LUCKY REPORT', 116, 385);
+  ctx.fillStyle = '#667085'; ctx.font = '700 22px Arial'; ctx.fillText('DATA-BASED SCORE REPORT', 116, 385);
   const sorted = state.fortune.results;
   let y = 465;
   for (const item of sorted) {
@@ -951,22 +959,15 @@ async function downloadFortuneCard() {
     y += 184;
   }
   roundedRect(ctx, 110, 1390, 1180, 150, 22, '#f5f7fb');
-  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('LUCKY COLOR', 145, 1440);
-  roundedRect(ctx, 145, 1460, 46, 46, 12, state.fortune.color.hex);
-  ctx.fillStyle = '#202945'; ctx.font = '700 26px Arial'; ctx.fillText(state.fortune.color.name, 205, 1493);
-  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('LUCKY NUMBER', 480, 1440);
-  ctx.fillStyle = '#202945'; ctx.font = '700 35px Arial'; ctx.fillText(String(state.fortune.number), 480, 1490);
-  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('LUCKY ITEM', 730, 1440);
-  ctx.fillStyle = '#202945'; ctx.font = '700 28px Arial'; ctx.fillText(String(state.fortune.item), 730, 1490);
-  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('RANDOM CHARACTER', 980, 1440);
-  ctx.fillStyle = '#202945'; ctx.font = '700 25px Arial'; ctx.fillText(String(state.fortune.character), 980, 1490);
+  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('SCORING METHOD', 145, 1440);
+  ctx.fillStyle = '#202945'; ctx.font = '700 25px Arial'; ctx.fillText('측정값 정규화 → 항목별 가중 평균 → 60~100점 환산', 145, 1493);
   if (state.qrDataUrl) {
     const qrImage = await loadImage(state.qrDataUrl);
     if (qrImage) ctx.drawImage(qrImage, 1130, 1580, 125, 125);
   }
   ctx.fillStyle = '#202945'; ctx.font = '700 23px Arial'; ctx.fillText('SCAN TO RESTORE', 145, 1630);
   ctx.fillStyle = '#667085'; ctx.font = '21px Arial'; ctx.fillText('QR에는 얼굴 사진과 특징점 좌표가 포함되지 않습니다.', 145, 1675);
-  ctx.fillStyle = '#8791a5'; ctx.font = '18px Arial'; ctx.fillText('오락용 가상 콘텐츠 · 실제 성격, 능력, 관계 또는 미래를 예측하지 않습니다.', 145, 1740);
+  ctx.fillStyle = '#8791a5'; ctx.font = '18px Arial'; ctx.fillText('오락용 계산 규칙 · 실제 성격, 능력, 관계 또는 미래를 예측하지 않습니다.', 145, 1740);
   saveCanvas(canvas, 'faceplay-fortune-card.png');
 }
 
