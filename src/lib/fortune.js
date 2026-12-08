@@ -56,41 +56,58 @@ const SCORE_RULES = {
  * 정지 이미지에서 측정한 얼굴 기하학적 비율을 공개된 가중치 규칙으로 60~100점에 환산합니다.
  * 이 점수는 학습·진단·관상학적 예측이 아닌 오락용 계산 결과입니다.
  */
+function createResultItem(data, category, score) {
+  const rule = SCORE_RULES[category.id];
+  if (!rule) throw new Error(`점수 계산 기준이 없습니다: ${category.id}`);
+  const band = data.score_bands.find((item) => item.min_score <= score && score <= item.max_score);
+  const messages = data.fortunes.filter((item) =>
+    item.category === category.id && item.min_score <= score && score <= item.max_score
+  );
+  if (!band || !messages.length) throw new Error(`${category.name} 결과 문장을 찾을 수 없습니다.`);
+
+  // 동일한 점수는 항상 같은 문장을 반환하므로 QR 복원 후에도 결과가 유지됩니다.
+  const chosen = messages[score % messages.length];
+  return {
+    category: category.name,
+    score,
+    band: band.label,
+    message: chosen.message,
+    basis: rule.basis
+  };
+}
+
+function createFortuneFromScores(data, scores) {
+  if (!data?.categories || !data?.fortunes || !data?.score_bands || !Array.isArray(scores) || scores.length !== data.categories.length) {
+    throw new Error('저장된 운세 점수 형식이 올바르지 않습니다.');
+  }
+  if (!scores.every((score) => Number.isInteger(score) && score >= 60 && score <= 100)) {
+    throw new Error('저장된 운세 점수 범위가 올바르지 않습니다.');
+  }
+  return {
+    results: data.categories.map((category, index) => createResultItem(data, category, scores[index])),
+    notice: '얼굴 측정값을 서비스 내부의 가중치 규칙으로 환산한 오락용 점수입니다. 실제 운명, 성격, 능력 또는 미래를 예측하지 않습니다.'
+  };
+}
+
 export function createFortune(data, metrics) {
   if (!data?.categories || !data?.fortunes || !data?.score_bands || !metrics) {
     throw new Error('운세 점수를 계산할 얼굴 측정 데이터가 부족합니다.');
   }
 
   const signals = getSignals(metrics);
-  const results = data.categories.map((category) => {
+  const scores = data.categories.map((category) => {
     const rule = SCORE_RULES[category.id];
     if (!rule) throw new Error(`점수 계산 기준이 없습니다: ${category.id}`);
-
     const index = weightedMean(rule.features(signals));
     if (index === null) throw new Error(`${category.name} 점수 계산에 필요한 측정값이 부족합니다.`);
-
-    const score = Math.max(60, Math.min(100, 60 + Math.round(index * 40)));
-    const band = data.score_bands.find((item) => item.min_score <= score && score <= item.max_score);
-    const messages = data.fortunes.filter((item) =>
-      item.category === category.id && item.min_score <= score && score <= item.max_score
-    );
-    if (!band || !messages.length) throw new Error(`${category.name} 결과 문장을 찾을 수 없습니다.`);
-
-    // 동일한 측정값과 점수는 항상 같은 문장을 선택합니다.
-    const chosen = messages[score % messages.length];
-    return {
-      category: category.name,
-      score,
-      band: band.label,
-      message: chosen.message,
-      basis: rule.basis
-    };
+    return Math.max(60, Math.min(100, 60 + Math.round(index * 40)));
   });
+  return createFortuneFromScores(data, scores);
+}
 
-  return {
-    results,
-    notice: '얼굴 측정값을 서비스 내부의 가중치 규칙으로 환산한 오락용 점수입니다. 실제 운명, 성격, 능력 또는 미래를 예측하지 않습니다.'
-  };
+/** QR에는 점수만 저장하고, 앱의 동일한 데이터셋으로 점수·문장·계산 기준을 재구성합니다. */
+export function restoreFortuneFromScores(data, scores) {
+  return createFortuneFromScores(data, scores);
 }
 
 export const FORTUNE_SCORE_METHOD = '측정값 정규화 → 항목별 가중 평균 → 60~100점 환산';

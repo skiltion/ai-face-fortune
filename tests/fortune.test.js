@@ -59,3 +59,10 @@ test('색상·숫자·아이템·운세용 랜덤 캐릭터는 결과에 포함�
 test('점수 계산에 필요한 측정 데이터가 부족하면 임의 점수를 만들지 않는다', () => {
   assert.throws(() => createFortune(data, {}), /점수 계산에 필요한 측정값이 부족/);
 });
+
+test('QR 복원 점수로 재구성한 문장과 계산 기준은 원래 결과와 동일하다', async () => {
+  const { restoreFortuneFromScores } = await import('../src/lib/fortune.js');
+  const original = createFortune(data, sampleMetrics);
+  const restored = restoreFortuneFromScores(data, original.results.map((item) => item.score));
+  assert.deepEqual(restored, original);
+});

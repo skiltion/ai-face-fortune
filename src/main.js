@@ -4,7 +4,8 @@ import {
   DrawingUtils
 } from '@mediapipe/tasks-vision';
 import QRCode from 'qrcode';
-import { createFortune } from './lib/fortune.js';
+import { createFortune, restoreFortuneFromScores } from './lib/fortune.js';
+import { createSharePayload, createShareUrl as buildShareUrl, readSharePayload } from './lib/share.js';
 import { getAnimalProfile } from './lib/animal.js';
 import './styles.css';
 
@@ -41,7 +42,8 @@ const state = {
   analysisStartedAt: 0,
   analysisProgress: 0,
   qrDataUrl: '',
-  qrKind: 'fortune'
+  qrKind: 'fortune',
+  qrGenerationId: 0
 };
 
 const METRICS = [
@@ -788,78 +790,96 @@ function recommendFromInterests() {
   showToast('선택한 관심사를 기준으로 캐릭터를 골랐어요.');
 }
 
-function encodeBase64Url(value) {
-  const base64 = btoa(unescape(encodeURIComponent(value)));
-  return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-}
-
-function decodeBase64Url(value) {
-  const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
-  const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
-
-function createSharePayload(kind) {
-  const payload = { v: 2, fortune: state.fortune };
-  if (kind === 'career' && state.career) payload.career = state.career;
-  // 얼굴 이미지, 특징점 좌표, 측정 수치는 QR payload에 넣지 않습니다.
-  return payload;
-}
-
 function createShareUrl(kind) {
-  const payload = createSharePayload(kind);
-  const encoded = encodeBase64Url(JSON.stringify(payload));
-  const url = new URL(window.location.href);
-  url.hash = `data=${encoded}`;
-  return url.href;
+  const payload = createSharePayload(state.fortune, state.career, kind);
+  // 해시가 중복되거나 이전 결과가 덧붙지 않도록 현재 페이지의 주소만 기준으로 만듭니다.
+  const baseUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+  return buildShareUrl(baseUrl, payload);
 }
 
 async function generateQr(kind) {
   if (!state.fortune) return;
   const image = $('#qr-image');
   if (!image) return;
+
+  const generationId = ++state.qrGenerationId;
   const frame = image.closest('.qr-frame');
-  if (frame) frame.classList.add('generating');
+  state.qrDataUrl = '';
+  state.qrKind = kind;
+  frame?.classList.add('generating');
+  image.removeAttribute('src');
   try {
     const shareUrl = createShareUrl(kind);
     const dataUrl = await QRCode.toDataURL(shareUrl, {
-      width: 320,
-      margin: 1,
-      errorCorrectionLevel: 'M',
+      type: 'image/png',
+      width: 512,
+      margin: 4,
+      errorCorrectionLevel: 'Q',
       color: { dark: '#17213a', light: '#ffffff' }
     });
+
+    // 화면 전환 도중 늦게 완료된 이전 QR 생성 요청이 새 화면을 덮지 않도록 보호합니다.
+    if (generationId !== state.qrGenerationId || !image.isConnected) return;
     state.qrDataUrl = dataUrl;
     state.qrKind = kind;
-    const currentImage = $('#qr-image');
-    if (currentImage) currentImage.src = dataUrl;
-    if (frame) frame.classList.remove('generating');
+    image.src = dataUrl;
+    image.alt = kind === 'career' ? '미래 캐릭터 결과 복원 QR 코드' : '가상 운세 결과 복원 QR 코드';
+    frame?.classList.remove('generating');
   } catch (error) {
-    if (frame) frame.classList.remove('generating');
-    showToast('QR 코드를 만들지 못했어요. 다시 시도해 주세요.');
+    if (generationId === state.qrGenerationId) {
+      frame?.classList.remove('generating');
+      showToast(error.message || 'QR 코드를 만들지 못했어요. 다시 시도해 주세요.');
+    }
   }
 }
 
 function restoreFromHash() {
-  const params = new URLSearchParams(window.location.hash.slice(1));
-  const encoded = params.get('data');
-  if (!encoded) return;
+  let payload;
   try {
-    const payload = JSON.parse(decodeBase64Url(encoded));
-    const restored = payload?.fortune;
-    const validFortune = payload?.v === 2 && Array.isArray(restored?.results) && restored.results.length === state.data.fortune.categories.length && restored.results.every((item) => typeof item.category === 'string' && Number.isFinite(item.score) && item.score >= 60 && item.score <= 100 && typeof item.band === 'string' && typeof item.message === 'string' && typeof item.basis === 'string') && typeof restored.notice === 'string';
-    if (!validFortune) throw new Error('QR 결과 형식이 올바르지 않습니다.');
+    payload = readSharePayload(window.location.hash);
+    if (!payload) return;
+
+    let restored;
+    if (payload.v === 3) {
+      restored = restoreFortuneFromScores(state.data.fortune, payload.s);
+    } else if (payload.v === 2) {
+      // 이전 버전 QR도 계속 사용할 수 있도록 기존 형식을 지원합니다.
+      const candidate = payload?.fortune;
+      const categories = state.data.fortune.categories;
+      const validFortune = Array.isArray(candidate?.results)
+        && candidate.results.length === categories.length
+        && candidate.results.every((item, index) =>
+          item.category === categories[index].name
+          && Number.isInteger(item.score) && item.score >= 60 && item.score <= 100
+          && typeof item.band === 'string'
+          && typeof item.message === 'string'
+          && typeof item.basis === 'string'
+        )
+        && typeof candidate.notice === 'string';
+      if (!validFortune) throw new Error('이전 버전의 QR 결과 형식이 올바르지 않습니다.');
+      restored = candidate;
+    } else {
+      throw new Error('지원하지 않는 QR 결과 버전입니다.');
+    }
+
     state.fortune = restored;
-    if (payload.career?.departmentId && getDepartment(payload.career.departmentId)) {
-      const department = getDepartment(payload.career.departmentId);
-      const exists = department.characters.some((item) => item.id === payload.career.characterId);
-      state.career = { departmentId: department.id, characterId: exists ? payload.career.characterId : department.characters[0].id };
+    const careerData = payload.v === 3 && Array.isArray(payload.c)
+      ? { departmentId: payload.c[0], characterId: payload.c[1] }
+      : payload.career;
+    if (careerData?.departmentId && getDepartment(careerData.departmentId)) {
+      const department = getDepartment(careerData.departmentId);
+      const exists = department.characters.some((item) => item.id === careerData.characterId);
+      state.career = { departmentId: department.id, characterId: exists ? careerData.characterId : department.characters[0].id };
       state.view = 'career';
     } else {
+      state.career = null;
       state.view = 'result';
     }
-    state.notice = 'QR에서 저장된 가상 결과를 복원했어요. 얼굴 측정값은 QR에 저장되지 않습니다.';
+    state.notice = 'QR에서 저장된 가상 결과를 복원했어요. 얼굴 사진과 측정값은 QR에 저장되지 않습니다.';
   } catch (error) {
+    state.fortune = null;
+    state.career = null;
+    state.view = 'home';
     state.notice = 'QR 결과를 복원하지 못했어요. 새로운 체험을 시작해 주세요.';
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
   }
@@ -1035,12 +1055,12 @@ function saveCanvas(canvas, filename) {
 }
 
 async function copyLink(kind) {
-  const url = createShareUrl(kind);
   try {
+    const url = createShareUrl(kind);
     await navigator.clipboard.writeText(url);
     showToast('결과 링크를 복사했어요.');
   } catch (error) {
-    showToast('브라우저에서 링크 복사를 허용하지 않았어요. QR 코드를 이용해 주세요.');
+    showToast(error.message || '링크를 복사하지 못했어요. QR 코드를 이용해 주세요.');
   }
 }
 
@@ -1110,6 +1130,11 @@ app.addEventListener('click', async (event) => {
 });
 
 window.addEventListener('pagehide', () => releaseCameraResources());
+window.addEventListener('hashchange', () => {
+  if (!state.data) return;
+  restoreFromHash();
+  render();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && state.stream) {
     releaseCameraResources();
