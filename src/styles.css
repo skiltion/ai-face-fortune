@@ -211,3 +211,21 @@ a { color: inherit; text-decoration: none; }
 /* A frozen capture uses the same framing as the camera preview. */
 #camera-snapshot { display:block; width:100%; height:100%; object-fit:contain; transform:scaleX(-1); }
 .camera-stage #camera-snapshot { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; transform:scaleX(-1); }
+
+/* 점수 평균에 따라 표시되는 동물 이미지 영역 */
+.animal-result-panel { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 15px; padding: 19px 22px; overflow: hidden; }
+.animal-result-copy { min-width: 0; }
+.animal-result-copy h2 { margin: 8px 0 7px; color: #edf5fb; font-size: 20px; letter-spacing: -.04em; }
+.animal-result-copy h2 strong { color: var(--mint); }
+.animal-result-copy p { margin: 0; color: #aab9cc; font-size: 11px; }
+.animal-result-copy p strong { color: #eafff8; font: 700 13px var(--font-mono); }
+.animal-result-copy small { display: block; margin-top: 9px; color: #8292aa; font-size: 9px; line-height: 1.6; }
+.animal-result-art { width: 142px; height: 142px; flex: 0 0 142px; overflow: hidden; border: 1px solid rgba(205, 225, 245, .17); border-radius: 20px; background: rgba(255, 255, 255, .06); }
+.animal-result-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 560px) {
+  .animal-result-panel { gap: 10px; padding: 15px 13px; }
+  .animal-result-copy h2 { font-size: 15px; }
+  .animal-result-copy p { font-size: 9px; }
+  .animal-result-copy small { max-width: 250px; font-size: 8px; }
+  .animal-result-art { width: 104px; height: 104px; flex-basis: 104px; border-radius: 15px; }
+}

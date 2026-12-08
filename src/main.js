@@ -5,6 +5,7 @@ import {
 } from '@mediapipe/tasks-vision';
 import QRCode from 'qrcode';
 import { createFortune } from './lib/fortune.js';
+import { getAnimalProfile } from './lib/animal.js';
 import './styles.css';
 
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
@@ -135,7 +136,7 @@ function renderHome() {
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> 나를 알아보는 즐거운 AI 체험</div>
         <h1>얼굴을 읽고,<br /><em>나만의 점수를 확인해!</em></h1>
-        <p class="hero-description">AI가 얼굴의 특징점을 실시간으로 측정해요.<br />분석 데이터를 정해진 계산 기준에 적용해<br class="desktop-only" /> 가상 운세 점수를 만들고 미래 캐릭터도 탐색해요.</p>
+        <p class="hero-description">분석 시작을 누른 순간의 얼굴 사진 한 장을 측정해요.<br />측정값을 정해진 계산 기준에 적용해<br class="desktop-only" /> 가상 운세 점수를 만들고 미래 캐릭터도 탐색해요.</p>
         <div class="hero-actions">
           <button class="button button-primary button-large" data-action="start-camera" ${state.data ? '' : 'disabled'}>
             ${loading}<span>${state.data ? '카메라로 시작하기' : '데이터 준비 중'}</span><b>→</b>
@@ -144,7 +145,7 @@ function renderHome() {
         </div>
         <div class="hero-stats">
           <div><strong>478</strong><span>얼굴 특징점</span></div>
-          <div><strong>52</strong><span>표정 움직임 계수</span></div>
+          <div><strong>7</strong><span>정적 측정 지표</span></div>
           <div><strong>6</strong><span>탐색 가능한 학과</span></div>
         </div>
       </div>
@@ -188,7 +189,7 @@ function renderHome() {
 }
 
 function renderCameraLoading() {
-  return `<main class="page-wrap state-page"><div class="loading-card"><div class="loader-orbit"><span></span><span></span><span></span></div><span class="section-kicker">INITIALIZING FACE LANDMARKER</span><h2>카메라와 AI 모델을 준비하고 있어요</h2><p>브라우저에서 얼굴 특징점을 분석할 수 있도록 필요한 모델을 불러옵니다.</p><div class="loading-list"><span class="loading-row"><i class="loading-check">✓</i> 카메라 연결 및 권한 확인</span><span class="loading-row"><i class="loading-pulse"></i> MediaPipe 모델과 WASM 준비 중</span><span class="loading-row"><i class="loading-pulse muted"></i> 실시간 얼굴 추적 준비</span></div><button class="button button-ghost" data-action="go-home">취소</button></div></main>${renderFooter()}`;
+  return `<main class="page-wrap state-page"><div class="loading-card"><div class="loader-orbit"><span></span><span></span><span></span></div><span class="section-kicker">INITIALIZING FACE LANDMARKER</span><h2>카메라와 AI 모델을 준비하고 있어요</h2><p>브라우저에서 얼굴 특징점을 분석할 수 있도록 필요한 모델을 불러옵니다.</p><div class="loading-list"><span class="loading-row"><i class="loading-check">✓</i> 카메라 연결 및 권한 확인</span><span class="loading-row"><i class="loading-pulse"></i> MediaPipe 모델과 WASM 준비 중</span><span class="loading-row"><i class="loading-pulse muted"></i> 미리보기 얼굴 감지 준비</span></div><button class="button button-ghost" data-action="go-home">취소</button></div></main>${renderFooter()}`;
 }
 
 function renderCameraStage() {
@@ -257,6 +258,7 @@ function renderFortuneResult() {
   const fortune = state.fortune;
   if (!fortune) return '<main class="page-wrap state-page"><div class="loading-card"><h2>결과를 불러오는 중입니다.</h2></div></main>';
   const topScore = [...fortune.results].sort((a, b) => b.score - a.score)[0];
+  const animalProfile = getAnimalProfile(fortune);
   const restoredNotice = state.notice ? `<div class="notice-banner restored-banner"><span>✓</span><div>${escapeHtml(state.notice)}</div></div>` : '';
   return `<main class="page-wrap app-page result-page">
     ${restoredNotice}
@@ -270,6 +272,10 @@ function renderFortuneResult() {
           <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>특징 분석 시작을 누른 순간의 정지 이미지에서 얼굴·눈·코·입의 기하학적 비율을 측정합니다. 각 측정값을 0~1로 정규화하고 항목별 가중 평균을 적용해 60~100점으로 환산합니다. 움직임·눈 깜빡임·시간에 따른 표정 변화는 사용하지 않습니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
           <div class="fortune-notice">ⓘ ${escapeHtml(fortune.notice)}</div>
         </div>
+        ${animalProfile ? `<section class="panel animal-result-panel">
+          <div class="animal-result-copy"><span class="panel-index">YOUR SCORE ANIMAL</span><h2>이번 결과의 동물상은 <strong>${escapeHtml(animalProfile.name)}</strong></h2><p>5개 운세 점수 평균 <strong>${animalProfile.averageScore.toFixed(1)}점</strong> · ${animalProfile.rangeLabel} 구간</p><small>점수 구간에 연결된 오락용 이미지입니다. 얼굴이 실제 동물과 닮았다는 의미는 아닙니다.</small></div>
+          <div class="animal-result-art"><img src="${animalProfile.image}" alt="${escapeHtml(animalProfile.name)} 임시 이미지" /></div>
+        </section>` : ''}
         <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 실제 특징값입니다. 위 점수는 이 값을 내부 가중치 규칙으로 환산했지만, 성격·능력·실제 운명을 뜻하지 않습니다.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
         <div class="result-actions"><button class="button button-primary button-large" data-action="open-career">나의 미래 캐릭터 알아보기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button></div>
       </section>
@@ -932,7 +938,21 @@ async function downloadFortuneCard() {
   canvas.height = 1900;
   const ctx = canvas.getContext('2d');
   drawBaseCard(ctx, canvas, 'FACEPLAY  /  DATA SCORE LAB', '나의 가상 운세 점수', '얼굴 측정값을 가중치 규칙으로 환산한 오락용 결과입니다.');
-  roundedRect(ctx, 68, 310, 1264, 1470, 38, '#ffffff');
+  const animalProfile = getAnimalProfile(state.fortune);
+  if (animalProfile) {
+    const animalImage = await loadImage(animalProfile.image);
+    roundedRect(ctx, 1110, 48, 210, 210, 28, '#ffffff');
+    if (animalImage) ctx.drawImage(animalImage, 1118, 56, 194, 194);
+    ctx.fillStyle = '#a8f5e7';
+    ctx.font = '700 22px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${animalProfile.name}상`, 1215, 286);
+    ctx.fillStyle = 'rgba(232, 239, 249, .76)';
+    ctx.font = '18px Arial, sans-serif';
+    ctx.fillText(`평균 ${animalProfile.averageScore.toFixed(1)}점`, 1215, 312);
+    ctx.textAlign = 'left';
+  }
+  roundedRect(ctx, 68, 330, 1264, 1450, 38, '#ffffff');
   ctx.fillStyle = '#667085'; ctx.font = '700 22px Arial'; ctx.fillText('DATA-BASED SCORE REPORT', 116, 385);
   const sorted = state.fortune.results;
   let y = 465;
@@ -947,16 +967,16 @@ async function downloadFortuneCard() {
     roundedRect(ctx, 150, y + 105, 920 * item.score / 100, 9, 5, '#61cdbb');
     y += 184;
   }
-  roundedRect(ctx, 110, 1390, 1180, 150, 22, '#f5f7fb');
-  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('SCORING METHOD', 145, 1440);
-  ctx.fillStyle = '#202945'; ctx.font = '700 25px Arial'; ctx.fillText('측정값 정규화 → 항목별 가중 평균 → 60~100점 환산', 145, 1493);
+  roundedRect(ctx, 110, 1410, 1180, 150, 22, '#f5f7fb');
+  ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.fillText('SCORING METHOD', 145, 1460);
+  ctx.fillStyle = '#202945'; ctx.font = '700 25px Arial'; ctx.fillText('측정값 정규화 → 항목별 가중 평균 → 60~100점 환산', 145, 1513);
   if (state.qrDataUrl) {
     const qrImage = await loadImage(state.qrDataUrl);
-    if (qrImage) ctx.drawImage(qrImage, 1130, 1580, 125, 125);
+    if (qrImage) ctx.drawImage(qrImage, 1130, 1590, 125, 125);
   }
-  ctx.fillStyle = '#202945'; ctx.font = '700 23px Arial'; ctx.fillText('SCAN TO RESTORE', 145, 1630);
-  ctx.fillStyle = '#667085'; ctx.font = '21px Arial'; ctx.fillText('QR에는 얼굴 사진과 특징점 좌표가 포함되지 않습니다.', 145, 1675);
-  ctx.fillStyle = '#8791a5'; ctx.font = '18px Arial'; ctx.fillText('오락용 계산 규칙 · 실제 성격, 능력, 관계 또는 미래를 예측하지 않습니다.', 145, 1740);
+  ctx.fillStyle = '#202945'; ctx.font = '700 23px Arial'; ctx.fillText('SCAN TO RESTORE', 145, 1640);
+  ctx.fillStyle = '#667085'; ctx.font = '21px Arial'; ctx.fillText('QR에는 얼굴 사진과 특징점 좌표가 포함되지 않습니다.', 145, 1685);
+  ctx.fillStyle = '#8791a5'; ctx.font = '18px Arial'; ctx.fillText('오락용 계산 규칙 · 실제 성격, 능력, 관계 또는 미래를 예측하지 않습니다.', 145, 1750);
   saveCanvas(canvas, 'faceplay-fortune-card.png');
 }
 
