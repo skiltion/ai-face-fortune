@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">인공지능소프트웨어과 이미지</title><desc id="desc">인공지능 신경망과 코드 화면을 표현한 일러스트</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0edff"/><stop offset="1" stop-color="#e4f8f4"/></linearGradient><linearGradient id="brain" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9187ed"/><stop offset="1" stop-color="#35b7a7"/></linearGradient></defs>
+  <rect width="800" height="600" rx="42" fill="url(#bg)"/><circle cx="150" cy="130" r="78" fill="#fff" opacity=".58"/><circle cx="670" cy="470" r="92" fill="#fff" opacity=".6"/>
+  <rect x="116" y="300" width="568" height="188" rx="24" fill="#fff" opacity=".9"/><rect x="142" y="326" width="516" height="136" rx="14" fill="#303b58"/>
+  <circle cx="169" cy="350" r="7" fill="#f19c69"/><circle cx="194" cy="350" r="7" fill="#6bc9bb"/><circle cx="219" cy="350" r="7" fill="#a69bed"/>
+  <path d="m205 402 24 20-24 20M270 442h95M395 405h84M395 439h142" fill="none" stroke="#88e2d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M516 399h95" stroke="#b6aaff" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(400 205)"><path d="M0-120c-56-48-129-4-121 58-48 31-38 108 20 121 14 58 84 79 121 33 37 46 107 25 121-33 58-13 68-90 20-121 8-62-65-106-121-58Z" fill="url(#brain)" stroke="#fff" stroke-width="10"/><path d="M0-99v179M-85-52l50 38-25 62M85-52 35-14l25 62M-104 42l56-14M104 42l-56-14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><circle cx="0" cy="-80" r="11"/><circle cx="-74" cy="-50" r="11"/><circle cx="74" cy="-50" r="11"/><circle cx="-79" cy="66" r="11"/><circle cx="79" cy="66" r="11"/><circle cx="0" cy="80" r="11"/></g></g>
+</svg>

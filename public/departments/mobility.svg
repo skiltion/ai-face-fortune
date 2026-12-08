@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">모빌리티메이커과 이미지</title><desc id="desc">전기 모빌리티와 센서, 제작 도구를 표현한 일러스트</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2df"/><stop offset="1" stop-color="#e6f7f5"/></linearGradient><linearGradient id="car" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f29b55"/><stop offset="1" stop-color="#e86f65"/></linearGradient></defs>
+  <rect width="800" height="600" rx="42" fill="url(#bg)"/><circle cx="625" cy="120" r="96" fill="#fff" opacity=".65"/><circle cx="144" cy="450" r="92" fill="#fff" opacity=".5"/>
+  <path d="M150 355 208 278q18-24 53-24h253q34 0 55 28l62 73 45 20q18 8 18 28v37H118v-38q0-19 20-27z" fill="url(#car)"/>
+  <path d="m264 274-55 76h172v-76zM403 274v76h178l-53-63q-11-13-29-13z" fill="#e8fbf7" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M120 389h574" stroke="#b7564d" stroke-width="13" stroke-linecap="round" opacity=".55"/><circle cx="245" cy="425" r="56" fill="#39475c"/><circle cx="245" cy="425" r="27" fill="#eaf6f3"/><circle cx="564" cy="425" r="56" fill="#39475c"/><circle cx="564" cy="425" r="27" fill="#eaf6f3"/>
+  <g transform="translate(525 120)"><rect width="120" height="84" rx="18" fill="#fff"/><circle cx="60" cy="42" r="21" fill="#69c9bc"/><path d="M60 4v17M60 63v17M22 42h17M81 42h17" stroke="#69c9bc" stroke-width="8" stroke-linecap="round"/></g>
+  <g transform="translate(150 140) rotate(-18)"><rect width="115" height="38" rx="19" fill="#fff"/><path d="M22 19h71" stroke="#8b83e9" stroke-width="8" stroke-linecap="round"/></g>
+  <path d="M160 500h490" stroke="#9dcfc8" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 18"/>
+</svg>

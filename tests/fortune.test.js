@@ -49,7 +49,7 @@ test('측정값을 바꾸면 가중치 공식에 따라 점수가 달라진다',
   assert.notDeepEqual(originalScores, changedScores);
 });
 
-test('색상·숫자·아이템·운세용 랜덤 캐릭터는 결과에 포함하지 않는다', () => {
+test('색상·숫자·아이템·불필요한 행운 요소는 결과에 포함하지 않는다', () => {
   const result = createFortune(data, sampleMetrics);
   for (const key of ['color', 'number', 'item', 'character']) {
     assert.equal(Object.hasOwn(result, key), false);

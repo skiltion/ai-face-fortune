@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">스마트 보안솔루션과 이미지</title><desc id="desc">방패와 네트워크 회로로 정보 보안을 표현한 일러스트</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5f8f3"/><stop offset="1" stop-color="#eff0ff"/></linearGradient><linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1ba99a"/><stop offset="1" stop-color="#746fe4"/></linearGradient></defs>
+  <rect width="800" height="600" rx="42" fill="url(#bg)"/>
+  <circle cx="645" cy="118" r="95" fill="#fff" opacity=".62"/><circle cx="152" cy="476" r="84" fill="#fff" opacity=".55"/>
+  <g fill="none" stroke="#88cfc4" stroke-width="8" stroke-linecap="round" opacity=".75"><path d="M130 170h112v72h82M556 188h-78v-70h-62M142 355h96v-70h56M650 370h-90v-65h-68"/><circle cx="130" cy="170" r="12" fill="#fff"/><circle cx="556" cy="188" r="12" fill="#fff"/><circle cx="142" cy="355" r="12" fill="#fff"/><circle cx="650" cy="370" r="12" fill="#fff"/></g>
+  <path d="M400 110 535 165v112c0 105-59 169-135 213-76-44-135-108-135-213V165z" fill="#fff" opacity=".8"/>
+  <path d="M400 133 510 179v95c0 83-44 137-110 176-66-39-110-93-110-176v-95z" fill="url(#shield)"/>
+  <path d="M400 220a48 48 0 0 0-48 48v27h96v-27a48 48 0 0 0-48-48Z" fill="#fff"/><rect x="333" y="285" width="134" height="99" rx="18" fill="#fff"/><circle cx="400" cy="329" r="12" fill="#22a99a"/><path d="M400 340v21" stroke="#22a99a" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#7d7bec"><circle cx="250" cy="132" r="8"/><circle cx="575" cy="455" r="10"/><circle cx="223" cy="430" r="7"/></g>
+</svg>

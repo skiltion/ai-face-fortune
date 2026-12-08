@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">AI 미디어테크과 이미지</title><desc id="desc">영상 프레임과 카메라, 사운드 파형을 표현한 일러스트</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3e7"/><stop offset="1" stop-color="#f2edff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f19a70"/><stop offset="1" stop-color="#8e83e9"/></linearGradient></defs>
+  <rect width="800" height="600" rx="42" fill="url(#bg)"/><circle cx="642" cy="125" r="91" fill="#fff" opacity=".6"/><circle cx="147" cy="450" r="84" fill="#fff" opacity=".55"/>
+  <rect x="144" y="120" width="512" height="330" rx="28" fill="#fff" opacity=".88"/><rect x="170" y="146" width="460" height="278" rx="17" fill="url(#screen)"/>
+  <path d="m362 225 0 118 104-59z" fill="#fff" opacity=".95"/><path d="M193 377q60-67 117-12t105-6 105-16 84 27v54H193z" fill="#f8d8bd" opacity=".85"/>
+  <g transform="translate(500 392)"><rect x="0" y="0" width="164" height="107" rx="22" fill="#34415c"/><rect x="22" y="-22" width="72" height="25" rx="10" fill="#34415c"/><circle cx="82" cy="53" r="38" fill="#dff8f3"/><circle cx="82" cy="53" r="23" fill="#65bdb5"/><circle cx="82" cy="53" r="10" fill="#34415c"/><circle cx="140" cy="22" r="7" fill="#f5b46e"/></g>
+  <g stroke="#7e75de" stroke-width="9" stroke-linecap="round"><path d="M198 500v-22M225 500v-40M252 500v-62M279 500v-30M306 500v-50M333 500v-20"/></g><path d="M374 488h87" stroke="#e99470" stroke-width="9" stroke-linecap="round"/>
+</svg>

@@ -1,12 +1,12 @@
 {
   "version": "1.0",
   "school": "세명컴퓨터고등학교",
-  "notice": "가상 캐릭터 및 학과 탐색 콘텐츠이며 실제 적성 판정이 아닙니다.",
-  "curriculum_note": "학과명은 과제에서 제시한 명칭이며 학습내용, 프로젝트, 직업은 소개용 예시입니다. 실제 2027학년도 학교 공식 정보 확인 후 사용합니다.",
+  "notice": "학과별 이미지와 소개를 활용한 진로 탐색 콘텐츠이며 실제 적성 판정이 아닙니다.",
+  "curriculum_note": "학과명은 과제에서 제시한 명칭이며 학습내용, 프로젝트, 직업은 소개용 예시입니다. 실제 학교 공식 정보 확인 후 사용합니다.",
   "departments": [
     {
       "id": "security",
-      "department": "보안학과",
+      "department": "스마트 보안솔루션과",
       "keywords": [
         "관찰",
         "분석",
@@ -27,32 +27,11 @@
         "정보보안 전문가",
         "보안 개발자"
       ],
-      "characters": [
-        {
-          "id": "security_1",
-          "name": "사이버 수호자"
-        },
-        {
-          "id": "security_2",
-          "name": "디지털 탐정"
-        },
-        {
-          "id": "security_3",
-          "name": "암호 해독가"
-        },
-        {
-          "id": "security_4",
-          "name": "보안 전략가"
-        },
-        {
-          "id": "security_5",
-          "name": "시스템 가디언"
-        }
-      ]
+      "image": "/departments/security.svg"
     },
     {
       "id": "electronics",
-      "department": "전기전자학과",
+      "department": "모빌리티메이커과",
       "keywords": [
         "탐구",
         "실험",
@@ -73,32 +52,11 @@
         "전자 엔지니어",
         "하드웨어 개발자"
       ],
-      "characters": [
-        {
-          "id": "electronics_1",
-          "name": "미래 발명가"
-        },
-        {
-          "id": "electronics_2",
-          "name": "로봇 마스터"
-        },
-        {
-          "id": "electronics_3",
-          "name": "회로 설계자"
-        },
-        {
-          "id": "electronics_4",
-          "name": "스마트 모빌리티 개발자"
-        },
-        {
-          "id": "electronics_5",
-          "name": "기술 탐험가"
-        }
-      ]
+      "image": "/departments/mobility.svg"
     },
     {
       "id": "ai",
-      "department": "인공지능학과",
+      "department": "인공지능소프트웨어과",
       "keywords": [
         "호기심",
         "논리",
@@ -119,32 +77,11 @@
         "AI 개발자",
         "소프트웨어 개발자"
       ],
-      "characters": [
-        {
-          "id": "ai_1",
-          "name": "AI 창조자"
-        },
-        {
-          "id": "ai_2",
-          "name": "데이터 마법사"
-        },
-        {
-          "id": "ai_3",
-          "name": "미래 혁신가"
-        },
-        {
-          "id": "ai_4",
-          "name": "AI 로봇 개발자"
-        },
-        {
-          "id": "ai_5",
-          "name": "지능형 서비스 설계자"
-        }
-      ]
+      "image": "/departments/ai-software.svg"
     },
     {
       "id": "game",
-      "department": "게임개발학과",
+      "department": "게임 소프트웨어과",
       "keywords": [
         "상상",
         "기획",
@@ -159,38 +96,17 @@
       "projects": [
         "2D 게임",
         "3D 게임",
-        "게임 캐릭터 제작"
+        "게임 그래픽 제작"
       ],
       "careers": [
         "게임 개발자",
         "게임 기획자"
       ],
-      "characters": [
-        {
-          "id": "game_1",
-          "name": "가상 세계 설계자"
-        },
-        {
-          "id": "game_2",
-          "name": "게임 마스터"
-        },
-        {
-          "id": "game_3",
-          "name": "스토리 창작자"
-        },
-        {
-          "id": "game_4",
-          "name": "픽셀 아티스트"
-        },
-        {
-          "id": "game_5",
-          "name": "게임 제작자"
-        }
-      ]
+      "image": "/departments/game-software.svg"
     },
     {
       "id": "media",
-      "department": "미디어테크학과",
+      "department": "AI 미디어테크과",
       "keywords": [
         "표현",
         "예술",
@@ -213,32 +129,11 @@
         "공연예술인",
         "크리에이터"
       ],
-      "characters": [
-        {
-          "id": "media_1",
-          "name": "무대의 주인공"
-        },
-        {
-          "id": "media_2",
-          "name": "영상 크리에이터"
-        },
-        {
-          "id": "media_3",
-          "name": "퍼포먼스 스타"
-        },
-        {
-          "id": "media_4",
-          "name": "콘텐츠 기획자"
-        },
-        {
-          "id": "media_5",
-          "name": "미디어 아티스트"
-        }
-      ]
+      "image": "/departments/media-tech.svg"
     },
     {
       "id": "sports",
-      "department": "스포츠테크학과",
+      "department": "AI 스포트테크",
       "keywords": [
         "도전",
         "전략",
@@ -258,28 +153,7 @@
         "스포츠 지도자",
         "스포츠 데이터 분석가"
       ],
-      "characters": [
-        {
-          "id": "sports_1",
-          "name": "스포츠 혁신가"
-        },
-        {
-          "id": "sports_2",
-          "name": "경기 전략가"
-        },
-        {
-          "id": "sports_3",
-          "name": "스포츠 분석가"
-        },
-        {
-          "id": "sports_4",
-          "name": "챔피언 플레이어"
-        },
-        {
-          "id": "sports_5",
-          "name": "스포츠 테크니션"
-        }
-      ]
+      "image": "/departments/sports-tech.svg"
     }
   ]
 }

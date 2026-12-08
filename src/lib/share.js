@@ -22,7 +22,7 @@ function decodeBase64Url(value) {
 }
 
 /** QR에는 얼굴 이미지나 얼굴 측정값을 넣지 않고, 결과 재구성에 필요한 점수만 저장합니다. */
-export function createSharePayload(fortune, career = null, kind = 'fortune') {
+export function createSharePayload(fortune, departmentId = null, kind = 'fortune') {
   if (!Array.isArray(fortune?.results) || fortune.results.length !== 5) {
     throw new Error('공유할 운세 결과가 없습니다.');
   }
@@ -30,9 +30,9 @@ export function createSharePayload(fortune, career = null, kind = 'fortune') {
   if (!scores.every((score) => Number.isInteger(score) && score >= 60 && score <= 100)) {
     throw new Error('공유할 점수 데이터가 올바르지 않습니다.');
   }
-  const payload = { v: 3, s: scores };
-  if (kind === 'career' && career?.departmentId && career?.characterId) {
-    payload.c = [career.departmentId, career.characterId];
+  const payload = { v: 4, s: scores };
+  if (kind === 'department' && typeof departmentId === 'string' && /^[a-z0-9-]{1,40}$/.test(departmentId)) {
+    payload.d = departmentId;
   }
   return payload;
 }
