@@ -524,16 +524,19 @@ body {
   inset: 58px 14px 45px;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   border-radius: 14px;
 }
 .department-artwork img {
   display: block;
-  width: min(100%, 430px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 8px;
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 13px 18px rgba(55, 75, 96, .08));
@@ -558,7 +561,8 @@ body {
 .department-bottom-actions { margin-top: 20px; }
 
 @media (max-width: 760px) {
-  .department-artwork img { max-height: 220px; }
+  .department-artwork { inset: 54px 10px 42px; }
+  .department-artwork img { width: 100%; height: 100%; max-height: 100%; }
   .department-choice-icon { width: 62px; height: 50px; }
 }
 
