@@ -12,7 +12,7 @@ import './styles.css';
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const WASM_ROOT = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm';
 const MODEL_VERSION = '1.2.3';
-const SCHOOL_URL = 'https://smc.hs.kr';
+const SCHOOL_URL = 'https://smc.sen.hs.kr';
 const ANALYSIS_DURATION = 8200;
 
 const app = document.querySelector('#app');
