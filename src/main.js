@@ -30,6 +30,8 @@ const state = {
   lastSeenAt: 0,
   faceDetected: false,
   metrics: null,
+  snapshotDataUrl: '',
+  snapshotCanvas: null,
   metricHistory: [],
   faceStats: null,
   fortune: null,
@@ -48,15 +50,7 @@ const METRICS = [
   { id: 'left_eye_angle', name: '왼쪽 눈꼬리 각도', group: '눈 측정', unit: 'degree', max: 35 },
   { id: 'right_eye_angle', name: '오른쪽 눈꼬리 각도', group: '눈 측정', unit: 'degree', max: 35 },
   { id: 'nose_width', name: '코 너비 / 얼굴 너비', group: '얼굴 비율', unit: 'ratio', max: 0.6 },
-  { id: 'mouth_width', name: '입 너비 / 얼굴 너비', group: '얼굴 비율', unit: 'ratio', max: 0.8 },
-  { id: 'smile', name: '미소 움직임 계수', group: '표정 움직임', unit: 'coefficient', max: 1 },
-  { id: 'blink_left', name: '왼쪽 눈 깜빡임 계수', group: '표정 움직임', unit: 'coefficient', max: 1 },
-  { id: 'blink_right', name: '오른쪽 눈 깜빡임 계수', group: '표정 움직임', unit: 'coefficient', max: 1 },
-  { id: 'jaw_open', name: '입 벌림 계수', group: '표정 움직임', unit: 'coefficient', max: 1 },
-  { id: 'brow_up', name: '눈썹 움직임 계수', group: '표정 움직임', unit: 'coefficient', max: 1 },
-  { id: 'head_yaw', name: '고개 좌우 방향 (yaw)', group: '고개 방향', unit: 'degree', max: 45 },
-  { id: 'head_pitch', name: '고개 상하 방향 (pitch)', group: '고개 방향', unit: 'degree', max: 45 },
-  { id: 'head_roll', name: '고개 기울기 (roll)', group: '고개 방향', unit: 'degree', max: 45 }
+  { id: 'mouth_width', name: '입 너비 / 얼굴 너비', group: '얼굴 비율', unit: 'ratio', max: 0.8 }
 ];
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -200,11 +194,11 @@ function renderCameraLoading() {
 function renderCameraStage() {
   return `<div class="camera-shell">
     <div class="camera-stage" id="camera-stage">
-      <video id="camera-video" autoplay muted playsinline></video>
+      ${state.snapshotDataUrl ? `<img id="camera-snapshot" src="${state.snapshotDataUrl}" alt="특징 분석 시작 시점의 정지 화면" />` : '<video id="camera-video" autoplay muted playsinline></video>'}
       <canvas id="landmark-canvas"></canvas>
       <div class="camera-corner corner-tl"></div><div class="camera-corner corner-tr"></div><div class="camera-corner corner-bl"></div><div class="camera-corner corner-br"></div>
-      <div class="camera-hud hud-top"><span>LIVE FACE TRACKING</span><span class="hud-count">478 PTS</span></div>
-      <div class="camera-hud hud-bottom"><span class="state-dot" id="face-state-dot"></span><span id="face-status">얼굴을 찾고 있어요</span><span class="hud-rec">● REC</span></div>
+      <div class="camera-hud hud-top"><span>${state.snapshotDataUrl ? 'CAPTURED STILL IMAGE' : 'CAMERA PREVIEW'}</span><span class="hud-count">478 PTS</span></div>
+      <div class="camera-hud hud-bottom"><span class="state-dot" id="face-state-dot"></span><span id="face-status">${state.snapshotDataUrl ? '촬영 시점의 화면을 분석하고 있어요' : '얼굴을 찾고 있어요'}</span><span class="hud-rec">${state.snapshotDataUrl ? '● STILL' : '● PREVIEW'}</span></div>
     </div>
     <div class="camera-tip"><span>✦</span> 얼굴 전체가 프레임 안에 들어오도록 정면을 바라봐 주세요.</div>
   </div>`;
@@ -217,11 +211,11 @@ function renderCameraPage() {
     <div class="page-title-row"><div><span class="section-kicker">STEP 01 — FACE RECOGNITION</span><h1>카메라에 얼굴을 맞춰주세요</h1><p>얼굴이 인식되면 실제 측정값이 오른쪽에 나타나요.</p></div><div class="step-pill"><b>01</b><span>FACE SCAN</span></div></div>
     ${message}
     <div class="camera-layout">
-      <section class="panel camera-panel"><div class="panel-heading"><div><span class="panel-index">A / CAMERA</span><h2>실시간 얼굴 인식</h2></div><span class="live-badge"><i></i> LIVE</span></div>
+      <section class="panel camera-panel"><div class="panel-heading"><div><span class="panel-index">A / CAMERA</span><h2>카메라 미리보기</h2></div><span class="live-badge"><i></i> PREVIEW</span></div>
         ${renderCameraStage()}
         <div class="camera-controls"><div class="control-hint"><span class="hint-check">✓</span><span>사진과 영상은 이 기기 안에서만 처리돼요.</span></div><div class="control-buttons"><button class="button button-ghost" data-action="cancel-camera">그만하기</button><button class="button button-primary" data-action="start-analysis" ${startDisabled ? 'disabled' : ''}><span>특징 분석 시작</span><b>→</b></button></div></div>
       </section>
-      <aside class="panel metrics-panel"><div class="panel-heading"><div><span class="panel-index">B / LIVE DATA</span><h2>실시간 측정값</h2></div><span class="data-counter"><b id="landmark-count">—</b><small>LANDMARKS</small></span></div>
+      <aside class="panel metrics-panel"><div class="panel-heading"><div><span class="panel-index">B / PREVIEW DATA</span><h2>얼굴 위치 확인</h2></div><span class="data-counter"><b id="landmark-count">—</b><small>LANDMARKS</small></span></div>
         <div class="metrics-intro"><span class="mini-wave">〰</span><p id="metrics-state">얼굴이 인식되면 실제 모델 출력값이 표시됩니다.</p></div>
         <div class="metric-list" id="live-metrics">${renderMetricCards(state.metrics, true)}</div>
         <div class="metrics-footnote">측정값은 자세와 원근에 따라 달라질 수 있는 근사값이며, 성격·감정·능력 판단에 사용하지 않아요.</div>
@@ -232,23 +226,23 @@ function renderCameraPage() {
 
 function renderAnalysisPage() {
   const steps = [
-    ['01', '얼굴 특징점 정렬', '478개 랜드마크 좌표 추적'],
-    ['02', '얼굴 비율 계산', '눈·코·입의 거리와 비율 측정'],
-    ['03', '표정 움직임 추출', '52개 블렌드셰이프 계수 확인'],
+    ['01', '촬영 프레임 고정', '분석 버튼을 누른 순간의 화면 캡처'],
+    ['02', '얼굴 비율 계산', '정지 이미지에서 눈·코·입의 거리와 비율 측정'],
+    ['03', '특징점 시각화', '캡처 이미지 위에 얼굴 랜드마크 표시'],
     ['04', '운세 점수 계산', '실제 측정값을 항목별 가중치 기준으로 환산']
   ];
   return `<main class="page-wrap app-page analysis-page">
-    <div class="page-title-row"><div><span class="section-kicker">STEP 02 — FEATURE ANALYSIS</span><h1>얼굴 특징을 분석하고 있어요</h1><p>카메라 영상에서 측정되는 수치를 실시간으로 확인해 보세요.</p></div><div class="step-pill active"><b>02</b><span>ANALYZING</span></div></div>
-    <section class="analysis-banner"><div class="analysis-banner-copy"><span class="analysis-orbit-icon">✳</span><div><strong>실제 얼굴 데이터 분석 중</strong><p>화면의 특징점과 수치는 MediaPipe가 반환한 현재 프레임 기반 측정값입니다.</p></div></div><div class="progress-number"><strong id="analysis-percent">0</strong><span>%</span></div><div class="progress-track"><span id="analysis-progress-bar"></span></div></section>
+    <div class="page-title-row"><div><span class="section-kicker">STEP 02 — FEATURE ANALYSIS</span><h1>얼굴 특징을 분석하고 있어요</h1><p>특징 분석 시작을 누른 순간의 한 장면만 분석합니다.</p></div><div class="step-pill active"><b>02</b><span>ANALYZING</span></div></div>
+    <section class="analysis-banner"><div class="analysis-banner-copy"><span class="analysis-orbit-icon">✳</span><div><strong>촬영한 한 장면을 분석 중</strong><p>촬영 시점의 정지 이미지에서 얼굴 특징점을 한 번 추출합니다.</p></div></div><div class="progress-number"><strong id="analysis-percent">0</strong><span>%</span></div><div class="progress-track"><span id="analysis-progress-bar"></span></div></section>
     <div class="analysis-layout">
-      <section class="panel analysis-visual-panel"><div class="panel-heading"><div><span class="panel-index">LIVE / LANDMARK VIEW</span><h2>얼굴 특징점 시각화</h2></div><span class="live-badge"><i></i> TRACKING</span></div>
+      <section class="panel analysis-visual-panel"><div class="panel-heading"><div><span class="panel-index">CAPTURED / LANDMARK VIEW</span><h2>얼굴 특징점 시각화</h2></div><span class="live-badge"><i></i> STILL IMAGE</span></div>
         ${renderCameraStage()}
-        <div class="analysis-live-values"><div><span>감지된 특징점</span><strong id="analysis-landmark-count">478</strong></div><div><span>분석 진행</span><strong id="analysis-stage-label">특징점 추적 중</strong></div><div><span>처리 방식</span><strong>ON-DEVICE</strong></div></div>
+        <div class="analysis-live-values"><div><span>감지된 특징점</span><strong id="analysis-landmark-count">478</strong></div><div><span>분석 진행</span><strong id="analysis-stage-label">이미지 측정 중</strong></div><div><span>처리 방식</span><strong>ON-DEVICE</strong></div></div>
       </section>
       <aside class="panel analysis-steps-panel"><div class="panel-heading"><div><span class="panel-index">ANALYSIS FLOW</span><h2>분석 단계</h2></div><span class="step-count">04 STAGES</span></div>
         <div class="analysis-step-list">${steps.map((item, index) => `<div class="analysis-step" data-analysis-step="${index}"><span class="analysis-step-number">${item[0]}</span><div><strong>${item[1]}</strong><small>${item[2]}</small></div><span class="analysis-step-state">대기</span></div>`).join('')}</div>
-        <div class="analysis-live-metrics"><div class="mini-section-heading"><span>LIVE MEASUREMENTS</span><i></i></div><div class="metric-list compact-metric-list" id="analysis-metrics">${renderMetricCards(state.metrics, true)}</div></div>
-        <div class="analysis-disclaimer">※ 측정값은 오락용 점수 계산에만 반영됩니다. 이 규칙은 실제 운명·성격·능력을 예측하는 과학적 기준이 아닙니다.</div>
+        <div class="analysis-live-metrics"><div class="mini-section-heading"><span>CAPTURED MEASUREMENTS</span><i></i></div><div class="metric-list compact-metric-list" id="analysis-metrics">${renderMetricCards(state.metrics, true)}</div></div>
+        <div class="analysis-disclaimer">※ 분석은 버튼을 누른 순간의 정지 이미지 한 장으로 진행합니다. 눈 깜빡임·움직임·시간에 따른 표정 변화 계수는 사용하지 않습니다. 측정값은 오락용 점수 계산에만 반영됩니다. 이 규칙은 실제 운명·성격·능력을 예측하는 과학적 기준이 아닙니다.</div>
       </aside>
     </div>
     <div class="analysis-cancel-row"><span>분석이 완료되면 측정값에 따른 점수와 계산 기준을 확인할 수 있습니다.</span><button class="text-button" data-action="abort-analysis">분석 취소</button></div>
@@ -269,7 +263,7 @@ function renderFortuneResult() {
           <div class="fortune-card-top"><div><span class="panel-index">DATA-BASED FORTUNE</span><h2>나의 가상 운세 리포트</h2></div><span class="fortune-sparkle">✳</span></div>
           <div class="fortune-highlight"><div class="highlight-label">측정 데이터 기준 가장 높은 점수</div><div class="highlight-content"><strong>${escapeHtml(topScore.category)}</strong><span>${topScore.score}<small> / 100</small></span></div><p>${escapeHtml(topScore.message)}</p></div>
           <div class="fortune-score-list">${fortune.results.map((item, index) => `<article class="fortune-score-row"><div class="score-row-index">0${index + 1}</div><div class="score-row-copy"><div class="score-row-title"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.band)}</span></div><p>${escapeHtml(item.message)}</p><div class="score-track"><span style="width:${item.score}%"></span></div></div><div class="score-number">${item.score}<small>점</small></div></article>`).join('')}</div>
-          <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>각 측정값을 정해진 범위로 0~1 정규화한 뒤, 아래 항목별 가중치를 적용해 평균을 계산하고 60~100점으로 환산합니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
+          <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>특징 분석 시작을 누른 순간의 정지 이미지에서 얼굴·눈·코·입의 기하학적 비율을 측정합니다. 각 측정값을 0~1로 정규화하고 항목별 가중 평균을 적용해 60~100점으로 환산합니다. 움직임·눈 깜빡임·시간에 따른 표정 변화는 사용하지 않습니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
           <div class="fortune-notice">ⓘ ${escapeHtml(fortune.notice)}</div>
         </div>
         <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 실제 특징값입니다. 위 점수는 이 값을 내부 가중치 규칙으로 환산했지만, 성격·능력·실제 운명을 뜻하지 않습니다.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
@@ -374,8 +368,8 @@ async function createFaceLandmarker() {
     baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' },
     runningMode: 'VIDEO',
     numFaces: 1,
-    outputFaceBlendshapes: true,
-    outputFacialTransformationMatrixes: true
+    outputFaceBlendshapes: false,
+    outputFacialTransformationMatrixes: false
   };
   try {
     return await FaceLandmarker.createFromOptions(vision, options);
@@ -395,6 +389,8 @@ async function startCamera() {
     return;
   }
   state.notice = '';
+  state.snapshotDataUrl = '';
+  state.snapshotCanvas = null;
   state.view = 'camera-loading';
   render();
   const requestToken = ++state.cameraRequestToken;
@@ -481,71 +477,38 @@ function safeDivide(numerator, denominator) {
   return numerator / denominator;
 }
 
-function blendshapeValue(categories, key) {
-  const found = categories?.find((item) => item.categoryName === key);
-  return found && Number.isFinite(found.score) ? found.score : null;
-}
-
-function readHeadPose(matrix) {
-  const values = matrix?.data;
-  if (!values || values.length < 16) return { head_yaw: null, head_pitch: null, head_roll: null };
-  const r00 = values[0];
-  const r10 = values[1];
-  const r20 = values[2];
-  const r21 = values[6];
-  const r22 = values[10];
-  if (![r00, r10, r20, r21, r22].every(Number.isFinite)) {
-    return { head_yaw: null, head_pitch: null, head_roll: null };
-  }
-  const toDegrees = (value) => value * (180 / Math.PI);
-  const pitchInput = Math.max(-1, Math.min(1, -r20));
-  return {
-    head_yaw: toDegrees(Math.atan2(r10, r00)),
-    head_pitch: toDegrees(Math.asin(pitchInput)),
-    head_roll: toDegrees(Math.atan2(r21, r22))
-  };
-}
-
-function measureFace(result, video) {
+function measureFace(result, frame) {
   const landmarks = result.faceLandmarks?.[0];
-  if (!landmarks || !video.videoWidth || !video.videoHeight) return null;
-  const faceWidth = pointDistance(landmarks, 234, 454, video);
-  const faceHeight = pointDistance(landmarks, 10, 152, video);
-  const leftEyeHeight = pointDistance(landmarks, 385, 380, video);
-  const leftEyeHeight2 = pointDistance(landmarks, 387, 373, video);
-  const leftEyeWidth = pointDistance(landmarks, 362, 263, video);
-  const rightEyeHeight = pointDistance(landmarks, 160, 144, video);
-  const rightEyeHeight2 = pointDistance(landmarks, 158, 153, video);
-  const rightEyeWidth = pointDistance(landmarks, 33, 133, video);
-  const p263 = pixelPoint(landmarks, 263, video);
-  const p362 = pixelPoint(landmarks, 362, video);
-  const p33 = pixelPoint(landmarks, 33, video);
-  const p133 = pixelPoint(landmarks, 133, video);
+  const sourceWidth = frame.videoWidth || frame.width;
+  const sourceHeight = frame.videoHeight || frame.height;
+  if (!landmarks || !sourceWidth || !sourceHeight) return null;
+  const source = { videoWidth: sourceWidth, videoHeight: sourceHeight };
+  const faceWidth = pointDistance(landmarks, 234, 454, source);
+  const faceHeight = pointDistance(landmarks, 10, 152, source);
+  const leftEyeHeight = pointDistance(landmarks, 385, 380, source);
+  const leftEyeHeight2 = pointDistance(landmarks, 387, 373, source);
+  const leftEyeWidth = pointDistance(landmarks, 362, 263, source);
+  const rightEyeHeight = pointDistance(landmarks, 160, 144, source);
+  const rightEyeHeight2 = pointDistance(landmarks, 158, 153, source);
+  const rightEyeWidth = pointDistance(landmarks, 33, 133, source);
+  const p263 = pixelPoint(landmarks, 263, source);
+  const p362 = pixelPoint(landmarks, 362, source);
+  const p33 = pixelPoint(landmarks, 33, source);
+  const p133 = pixelPoint(landmarks, 133, source);
   const leftAngle = p263 && p362
     ? Math.atan2(-(p263.y - p362.y), Math.abs(p263.x - p362.x)) * 180 / Math.PI
     : null;
   const rightAngle = p33 && p133
     ? Math.atan2(-(p33.y - p133.y), Math.abs(p33.x - p133.x)) * 180 / Math.PI
     : null;
-  const blendshapes = result.faceBlendshapes?.[0]?.categories || [];
-  const smileLeft = blendshapeValue(blendshapes, 'mouthSmileLeft');
-  const smileRight = blendshapeValue(blendshapes, 'mouthSmileRight');
-  const smile = smileLeft !== null && smileRight !== null ? (smileLeft + smileRight) / 2 : null;
-  const pose = readHeadPose(result.facialTransformationMatrixes?.[0]);
   return {
     face_ratio: safeDivide(faceHeight, faceWidth),
     left_eye_open: safeDivide(((leftEyeHeight || 0) + (leftEyeHeight2 || 0)) / 2, leftEyeWidth),
     right_eye_open: safeDivide(((rightEyeHeight || 0) + (rightEyeHeight2 || 0)) / 2, rightEyeWidth),
     left_eye_angle: leftAngle,
     right_eye_angle: rightAngle,
-    nose_width: safeDivide(pointDistance(landmarks, 98, 327, video), faceWidth),
-    mouth_width: safeDivide(pointDistance(landmarks, 61, 291, video), faceWidth),
-    smile,
-    blink_left: blendshapeValue(blendshapes, 'eyeBlinkLeft'),
-    blink_right: blendshapeValue(blendshapes, 'eyeBlinkRight'),
-    jaw_open: blendshapeValue(blendshapes, 'jawOpen'),
-    brow_up: blendshapeValue(blendshapes, 'browInnerUp'),
-    ...pose,
+    nose_width: safeDivide(pointDistance(landmarks, 98, 327, source), faceWidth),
+    mouth_width: safeDivide(pointDistance(landmarks, 61, 291, source), faceWidth),
     landmark_count: landmarks.length
   };
 }
@@ -567,10 +530,9 @@ function smoothMetrics(metrics) {
 
 function drawLandmarks(video, canvas, landmarks) {
   const ctx = canvas.getContext('2d');
-  if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-  }
+  const width = video.videoWidth || video.width;
+  const height = video.videoHeight || video.height;
+  if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (!landmarks) return;
   try {
@@ -627,7 +589,7 @@ function updateMetricCardsDom() {
 function startFaceLoop() {
   if (state.rafId) cancelAnimationFrame(state.rafId);
   const loop = (timestamp) => {
-    if (!state.stream || (state.view !== 'camera' && state.view !== 'analysis')) {
+    if (!state.stream || state.view !== 'camera') {
       state.rafId = null;
       return;
     }
@@ -677,34 +639,50 @@ function releaseCameraResources() {
   state.faceDetected = false;
 }
 
-function startAnalysis() {
-  if (!state.faceDetected || !state.metrics || !state.stream) return;
+async function startAnalysis() {
+  const video = $('#camera-video');
+  if (!state.faceDetected || !state.metrics || !state.stream || !video?.videoWidth || !video?.videoHeight) return;
+  // 분석 버튼을 누른 바로 그 순간의 프레임을 한 장의 이미지로 고정합니다.
+  const snapshot = document.createElement('canvas');
+  snapshot.width = video.videoWidth;
+  snapshot.height = video.videoHeight;
+  snapshot.getContext('2d').drawImage(video, 0, 0, snapshot.width, snapshot.height);
+  state.snapshotCanvas = snapshot;
+  state.snapshotDataUrl = snapshot.toDataURL('image/jpeg', 0.92);
+  if (state.rafId) cancelAnimationFrame(state.rafId);
+  state.rafId = null;
   state.view = 'analysis';
   state.analysisStartedAt = performance.now();
   state.analysisProgress = 0;
   state.notice = '';
   render();
-  startFaceLoop();
-  const tick = (timestamp) => {
+  try {
+    await state.landmarker.setOptions({ runningMode: 'IMAGE' });
     if (state.view !== 'analysis') return;
-    const timeSinceFace = performance.now() - state.lastSeenAt;
-    if (timeSinceFace > 2600) {
-      state.view = 'camera';
-      state.notice = '얼굴 추적이 잠시 끊겼어요. 다시 화면 중앙에 얼굴을 맞춰 주세요.';
-      render();
-      startFaceLoop();
-      showToast('얼굴을 다시 인식한 뒤 분석을 시작해 주세요.');
-      return;
-    }
-    state.analysisProgress = Math.min(100, ((timestamp - state.analysisStartedAt) / ANALYSIS_DURATION) * 100);
-    updateAnalysisProgress();
-    if (state.analysisProgress >= 100) {
-      finishAnalysis();
-    } else {
-      state.analysisRafId = requestAnimationFrame(tick);
-    }
-  };
-  state.analysisRafId = requestAnimationFrame(tick);
+    const result = state.landmarker.detect(snapshot);
+    const landmarks = result.faceLandmarks?.[0] || null;
+    if (!landmarks) throw new Error('촬영한 화면에서 얼굴을 찾지 못했어요. 얼굴을 맞춘 뒤 다시 시도해 주세요.');
+    const overlay = $('#landmark-canvas');
+    if (overlay) drawLandmarks(snapshot, overlay, landmarks);
+    const measured = measureFace(result, snapshot);
+    if (!measured) throw new Error('촬영한 화면에서 얼굴 특징을 측정하지 못했어요.');
+    state.faceDetected = true;
+    state.metrics = measured; // 시간 평균 없이 단일 이미지에서 한 번만 측정
+    updateMetricCardsDom();
+    const tick = (timestamp) => {
+      if (state.view !== 'analysis') return;
+      state.analysisProgress = Math.min(100, ((timestamp - state.analysisStartedAt) / ANALYSIS_DURATION) * 100);
+      updateAnalysisProgress();
+      if (state.analysisProgress >= 100) finishAnalysis();
+      else state.analysisRafId = requestAnimationFrame(tick);
+    };
+    state.analysisRafId = requestAnimationFrame(tick);
+  } catch (error) {
+    console.error('Still image analysis failed:', error);
+    state.view = 'camera'; state.snapshotDataUrl = ''; state.snapshotCanvas = null;
+    try { await state.landmarker?.setOptions({ runningMode: 'VIDEO' }); } catch {}
+    render(); startFaceLoop(); showToast(error.message || '사진 분석에 실패했어요. 다시 시도해 주세요.');
+  }
 }
 
 function updateAnalysisProgress() {
@@ -714,7 +692,7 @@ function updateAnalysisProgress() {
   if (percent) percent.textContent = String(progress);
   if (bar) bar.style.width = `${progress}%`;
   const stageIndex = progress < 25 ? 0 : progress < 50 ? 1 : progress < 76 ? 2 : 3;
-  const stageLabel = ['특징점 추적 중', '비율 계산 중', '표정 계수 분석 중', '점수 기준 적용 중'][stageIndex];
+  const stageLabel = ['촬영 프레임 고정', '얼굴 비율 계산 중', '특징점 시각화 중', '점수 기준 적용 중'][stageIndex];
   const stageLabelNode = $('#analysis-stage-label');
   if (stageLabelNode) stageLabelNode.textContent = stageLabel;
   $$('[data-analysis-step]').forEach((node, index) => {
@@ -754,8 +732,10 @@ function cancelAnalysis() {
   if (state.analysisRafId) cancelAnimationFrame(state.analysisRafId);
   state.analysisRafId = null;
   state.view = 'camera';
-  render();
-  startFaceLoop();
+  state.snapshotDataUrl = ''; state.snapshotCanvas = null;
+  releaseCameraResources();
+  state.view = 'home';
+  render(); showToast('분석을 취소했어요. 다시 체험을 시작해 주세요.');
 }
 
 function chooseRandomCareer(department = null) {
@@ -1043,6 +1023,7 @@ function restartExperience() {
   state.career = null;
   state.faceStats = null;
   state.metrics = null;
+  state.snapshotDataUrl = ''; state.snapshotCanvas = null;
   state.metricHistory = [];
   state.selectedInterests.clear();
   state.qrDataUrl = '';

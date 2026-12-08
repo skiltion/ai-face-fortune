@@ -33,100 +33,27 @@ function weightedMean(features) {
 }
 
 function getSignals(metrics) {
-  const eyeOpenLeft = scale(metrics.left_eye_open, 0.04, 0.32);
-  const eyeOpenRight = scale(metrics.right_eye_open, 0.04, 0.32);
-  const eyeOpen = mean([eyeOpenLeft, eyeOpenRight]);
+  const faceProportion = scale(metrics.face_ratio, 0.7, 1.4);
+  const leftEyeOpen = scale(metrics.left_eye_open, 0.04, 0.32);
+  const rightEyeOpen = scale(metrics.right_eye_open, 0.04, 0.32);
+  const eyeOpen = mean([leftEyeOpen, rightEyeOpen]);
   const eyeBalance = balance(metrics.left_eye_open, metrics.right_eye_open, 0.14);
   const eyeAngleBalance = balance(metrics.left_eye_angle, metrics.right_eye_angle, 24);
-  const posture = mean([
-    nearZero(metrics.head_yaw, 30),
-    nearZero(metrics.head_pitch, 25),
-    nearZero(metrics.head_roll, 20)
-  ]);
-  const blinkMean = mean([metrics.blink_left, metrics.blink_right]);
-  const blinkStillness = blinkMean === null ? null : nearZero(blinkMean, 0.6);
-  const smile = scale(metrics.smile, 0, 0.8);
-  const brow = scale(metrics.brow_up, 0, 0.6);
-  const jaw = scale(metrics.jaw_open, 0, 0.65);
-  const faceProportion = scale(metrics.face_ratio, 0.7, 1.4);
   const noseProportion = scale(metrics.nose_width, 0.08, 0.42);
   const mouthProportion = scale(metrics.mouth_width, 0.12, 0.65);
-  const proportions = mean([faceProportion, noseProportion, mouthProportion]);
-  const overallBalance = mean([eyeBalance, eyeAngleBalance, faceProportion]);
-
-  return {
-    eyeOpen,
-    eyeBalance,
-    eyeAngleBalance,
-    posture,
-    blinkStillness,
-    smile,
-    brow,
-    jaw,
-    faceProportion,
-    noseProportion,
-    mouthProportion,
-    proportions,
-    overallBalance
-  };
+  return { faceProportion, leftEyeOpen, rightEyeOpen, eyeOpen, eyeBalance, eyeAngleBalance, noseProportion, mouthProportion };
 }
 
 const SCORE_RULES = {
-  study: {
-    basis: '눈 개방 비율 40% · 눈썹 움직임 20% · 고개 정면도 25% · 눈 깜빡임 계수 15%',
-    features: (s) => [
-      { value: s.eyeOpen, weight: 0.40 },
-      { value: s.brow, weight: 0.20 },
-      { value: s.posture, weight: 0.25 },
-      { value: s.blinkStillness, weight: 0.15 }
-    ]
-  },
-  money: {
-    basis: '얼굴 비율 25% · 코 너비 비율 25% · 입 너비 비율 15% · 눈 좌우 균형 20% · 고개 정면도 15%',
-    features: (s) => [
-      { value: s.faceProportion, weight: 0.25 },
-      { value: s.noseProportion, weight: 0.25 },
-      { value: s.mouthProportion, weight: 0.15 },
-      { value: s.eyeBalance, weight: 0.20 },
-      { value: s.posture, weight: 0.15 }
-    ]
-  },
-  friendship: {
-    basis: '미소 움직임 40% · 입 너비 비율 15% · 눈 좌우 균형 20% · 눈썹 움직임 10% · 입 벌림 계수 10% · 눈 깜빡임 계수 5%',
-    features: (s) => [
-      { value: s.smile, weight: 0.40 },
-      { value: s.mouthProportion, weight: 0.15 },
-      { value: s.eyeBalance, weight: 0.20 },
-      { value: s.brow, weight: 0.10 },
-      { value: s.jaw, weight: 0.10 },
-      { value: s.blinkStillness, weight: 0.05 }
-    ]
-  },
-  romance: {
-    basis: '미소 움직임 35% · 눈꼬리 각도 좌우 균형 25% · 눈 좌우 균형 15% · 눈 개방 비율 15% · 입 벌림 계수 10%',
-    features: (s) => [
-      { value: s.smile, weight: 0.35 },
-      { value: s.eyeAngleBalance, weight: 0.25 },
-      { value: s.eyeBalance, weight: 0.15 },
-      { value: s.eyeOpen, weight: 0.15 },
-      { value: s.jaw, weight: 0.10 }
-    ]
-  },
-  luck: {
-    basis: '고개 정면도 25% · 전체 균형 지표 20% · 미소 움직임 15% · 눈 개방 비율 15% · 얼굴 비율 지표 15% · 눈 깜빡임 계수 10%',
-    features: (s) => [
-      { value: s.posture, weight: 0.25 },
-      { value: s.overallBalance, weight: 0.20 },
-      { value: s.smile, weight: 0.15 },
-      { value: s.eyeOpen, weight: 0.15 },
-      { value: s.proportions, weight: 0.15 },
-      { value: s.blinkStillness, weight: 0.10 }
-    ]
-  }
+  study: { basis: '왼쪽 눈 개방 비율 25% · 오른쪽 눈 개방 비율 25% · 눈 좌우 균형 20% · 얼굴 세로/가로 비율 15% · 눈꼬리 각도 좌우 균형 15%', features: s => [{value:s.leftEyeOpen,weight:.25},{value:s.rightEyeOpen,weight:.25},{value:s.eyeBalance,weight:.20},{value:s.faceProportion,weight:.15},{value:s.eyeAngleBalance,weight:.15}] },
+  money: { basis: '얼굴 세로/가로 비율 25% · 코 너비 비율 25% · 입 너비 비율 20% · 눈 좌우 균형 15% · 눈꼬리 각도 좌우 균형 15%', features: s => [{value:s.faceProportion,weight:.25},{value:s.noseProportion,weight:.25},{value:s.mouthProportion,weight:.20},{value:s.eyeBalance,weight:.15},{value:s.eyeAngleBalance,weight:.15}] },
+  friendship: { basis: '입 너비 비율 30% · 눈 좌우 균형 25% · 왼쪽 눈 개방 비율 15% · 오른쪽 눈 개방 비율 15% · 얼굴 비율 15%', features: s => [{value:s.mouthProportion,weight:.30},{value:s.eyeBalance,weight:.25},{value:s.leftEyeOpen,weight:.15},{value:s.rightEyeOpen,weight:.15},{value:s.faceProportion,weight:.15}] },
+  romance: { basis: '눈꼬리 각도 좌우 균형 30% · 눈 좌우 균형 25% · 눈 개방 비율 20% · 입 너비 비율 15% · 얼굴 비율 10%', features: s => [{value:s.eyeAngleBalance,weight:.30},{value:s.eyeBalance,weight:.25},{value:s.eyeOpen,weight:.20},{value:s.mouthProportion,weight:.15},{value:s.faceProportion,weight:.10}] },
+  luck: { basis: '얼굴 비율 25% · 눈 좌우 균형 25% · 코 너비 비율 20% · 입 너비 비율 15% · 눈꼬리 각도 좌우 균형 15%', features: s => [{value:s.faceProportion,weight:.25},{value:s.eyeBalance,weight:.25},{value:s.noseProportion,weight:.20},{value:s.mouthProportion,weight:.15},{value:s.eyeAngleBalance,weight:.15}] }
 };
 
 /**
- * 실제 MediaPipe 측정값을 공개된 가중치 규칙으로 60~100점에 환산합니다.
+ * 정지 이미지에서 측정한 얼굴 기하학적 비율을 공개된 가중치 규칙으로 60~100점에 환산합니다.
  * 이 점수는 학습·진단·관상학적 예측이 아닌 오락용 계산 결과입니다.
  */
 export function createFortune(data, metrics) {
