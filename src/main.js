@@ -192,8 +192,12 @@ function renderCameraLoading() {
 }
 
 function renderCameraStage() {
+  // 분석 화면을 다시 렌더링해도 촬영 원본의 가로·세로 비율을 유지합니다.
+  const snapshotAspectRatio = state.snapshotCanvas?.width && state.snapshotCanvas?.height
+    ? ` style="aspect-ratio:${state.snapshotCanvas.width} / ${state.snapshotCanvas.height};"`
+    : '';
   return `<div class="camera-shell">
-    <div class="camera-stage" id="camera-stage">
+    <div class="camera-stage" id="camera-stage"${snapshotAspectRatio}>
       ${state.snapshotDataUrl ? `<img id="camera-snapshot" src="${state.snapshotDataUrl}" alt="특징 분석 시작 시점의 정지 화면" />` : '<video id="camera-video" autoplay muted playsinline></video>'}
       <canvas id="landmark-canvas"></canvas>
       <div class="camera-corner corner-tl"></div><div class="camera-corner corner-tr"></div><div class="camera-corner corner-bl"></div><div class="camera-corner corner-br"></div>
@@ -643,10 +647,15 @@ async function startAnalysis() {
   const video = $('#camera-video');
   if (!state.faceDetected || !state.metrics || !state.stream || !video?.videoWidth || !video?.videoHeight) return;
   // 분석 버튼을 누른 바로 그 순간의 프레임을 한 장의 이미지로 고정합니다.
+  const sourceWidth = video.videoWidth;
+  const sourceHeight = video.videoHeight;
   const snapshot = document.createElement('canvas');
-  snapshot.width = video.videoWidth;
-  snapshot.height = video.videoHeight;
-  snapshot.getContext('2d').drawImage(video, 0, 0, snapshot.width, snapshot.height);
+  // CSS 표시 크기나 미러 효과가 아닌 카메라의 실제 픽셀 크기로 원본 프레임을 복사합니다.
+  snapshot.width = sourceWidth;
+  snapshot.height = sourceHeight;
+  const snapshotContext = snapshot.getContext('2d');
+  if (!snapshotContext) throw new Error('촬영 이미지를 준비하지 못했어요. 다시 시도해 주세요.');
+  snapshotContext.drawImage(video, 0, 0, sourceWidth, sourceHeight);
   state.snapshotCanvas = snapshot;
   state.snapshotDataUrl = snapshot.toDataURL('image/jpeg', 0.92);
   if (state.rafId) cancelAnimationFrame(state.rafId);

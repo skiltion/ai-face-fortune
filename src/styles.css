@@ -135,7 +135,7 @@ a { color: inherit; text-decoration: none; }
 .camera-panel, .metrics-panel { padding: 23px; }
 .camera-shell { margin-top: 19px; }
 .camera-stage { position: relative; width: 100%; max-height: 620px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid rgba(158, 242, 225, .21); border-radius: 15px; background: radial-gradient(circle at center, #263955, #111a2e); transform: translateZ(0); }
-.camera-stage video, .camera-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; transform: scaleX(-1); }
+.camera-stage video, .camera-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
 .camera-stage video { background: #111a2d; }
 .camera-stage canvas { pointer-events: none; }
 .camera-corner { position: absolute; width: 22px; height: 22px; border-color: rgba(166, 255, 238, .88); border-style: solid; pointer-events: none; }
@@ -209,5 +209,5 @@ a { color: inherit; text-decoration: none; }
 .restored-data-note { padding: 17px; border: 1px dashed rgba(154, 240, 223, .22); border-radius: 12px; color: #9dabbf; background: rgba(154, 240, 223, .045); font-size: 10px; line-height: 1.7; }
 
 /* A frozen capture uses the same framing as the camera preview. */
-#camera-snapshot { display:block; width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
-.camera-stage #camera-snapshot { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:fill; transform:scaleX(-1); }
+#camera-snapshot { display:block; width:100%; height:100%; object-fit:contain; transform:scaleX(-1); }
+.camera-stage #camera-snapshot { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; transform:scaleX(-1); }
