@@ -580,3 +580,38 @@ body {
   padding: 2px 0;
   text-align: left;
 }
+
+
+/* Korean typography and responsive alignment: prevent syllable-level wrapping and layout drift. */
+html, body {
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+#app, .page-wrap, .hero-copy, .page-title-row > div:first-child,
+.department-feature-copy, .department-info-grid > div,
+.step-card, .home-bottom-note p, .curriculum-note p {
+  min-width: 0;
+}
+.hero-description, .page-title-row p, .result-intro p,
+.step-card p, .department-description, .department-info-grid p,
+.curriculum-note p, .home-bottom-note p {
+  line-height: 1.7;
+}
+.button, .header-link, .step-pill, .department-label,
+.department-feature-actions .button, .department-bottom-actions .button {
+  white-space: nowrap;
+}
+.page-title-row h1, .result-intro h1, .hero-copy h1,
+.department-feature-copy h2, .section-heading h2 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.department-info-grid p { overflow-wrap: anywhere; }
+.department-feature-actions { align-items: stretch; }
+.department-feature-actions .button { min-width: 0; }
+@media (max-width: 760px) {
+  .page-title-row > div:first-child { flex: 1 1 auto; }
+  .page-title-row h1 { max-width: 100%; }
+  .department-feature-actions .button { flex: 1 1 auto; }
+}

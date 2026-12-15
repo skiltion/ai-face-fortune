@@ -50,10 +50,11 @@ test('기존 학과 식별자는 유지되고 캐릭터 이미지 폴더는 제�
   assert.equal(existsSync(resolve(projectRoot, 'public/characters')), false);
 });
 
-test('학과 찾기 UI와 카드 저장은 학과 소개 명칭을 사용한다', async () => {
+test('학과 둘러보기 화면은 추천 기능 없이 학과 소개와 저장 기능을 제공한다', async () => {
   const main = await readFile(resolve(projectRoot, 'src/main.js'), 'utf8');
-  assert.match(main, /나에게 맞는 학과 찾기/);
-  assert.match(main, /관심사로 학과 찾기/);
+  assert.match(main, /<h1>학과 둘러보기<\/h1>/);
   assert.match(main, /학과 소개 카드 저장/);
+  assert.match(main, /6개 학과의 대표 이미지/);
+  assert.doesNotMatch(main, /나에게 맞는 학과 찾기|관심사로 학과 찾기|recommendFromInterests|selectedInterests|toggle-interest|recommend-interest/);
   assert.doesNotMatch(main, /data-action="open-career"|data-action="random-career"|캐릭터 카드 저장/);
 });

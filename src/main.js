@@ -38,7 +38,6 @@ const state = {
   faceStats: null,
   fortune: null,
   selectedDepartmentId: null,
-  selectedInterests: new Set(),
   analysisStartedAt: 0,
   analysisProgress: 0,
   qrDataUrl: '',
@@ -63,10 +62,6 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
-}
-
-function randomItem(items) {
-  return items[Math.floor(Math.random() * items.length)];
 }
 
 function formatMetric(id, value) {
@@ -138,7 +133,7 @@ function renderHome() {
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> 나를 알아보는 즐거운 AI 체험</div>
         <h1>얼굴을 읽고,<br /><em>나만의 점수를 확인해!</em></h1>
-        <p class="hero-description">분석 시작을 누른 순간의 얼굴 사진 한 장을 측정해요.<br />측정값을 정해진 계산 기준에 적용해<br class="desktop-only" /> 가상 운세 점수를 만들고 나에게 맞는 학과도 찾아봐요.</p>
+        <p class="hero-description">분석 시작을 누른 순간의 얼굴 사진 한 장을 측정해요.<br />측정값을 정해진 계산 기준에 적용해<br class="desktop-only" /> 가상 운세 점수를 만들고 6개 학과를 자유롭게 둘러봐요.</p>
         <div class="hero-actions">
           <button class="button button-primary button-large" data-action="start-camera" ${state.data ? '' : 'disabled'}>
             ${loading}<span>${state.data ? '카메라로 시작하기' : '데이터 준비 중'}</span><b>→</b>
@@ -183,7 +178,7 @@ function renderHome() {
         <article class="step-card"><span class="step-number">01</span><div class="step-icon icon-camera">◉</div><h3>얼굴 인식</h3><p>카메라를 켜고 화면 안에 얼굴을 맞춰요. 실시간 특징점이 얼굴 위에 표시돼요.</p></article>
         <article class="step-card"><span class="step-number">02</span><div class="step-icon icon-scan">⌁</div><h3>특징 데이터 분석</h3><p>얼굴 비율과 눈·코·입의 정적인 기하학적 특징을 실제 모델 출력으로 측정해요.</p></article>
         <article class="step-card"><span class="step-number">03</span><div class="step-icon icon-star">✧</div><h3>가상 운세 점수 계산</h3><p>실제 측정값을 항목별 가중치 기준에 적용해 60~100점으로 환산해요.</p></article>
-        <article class="step-card"><span class="step-number">04</span><div class="step-icon icon-rocket">↗</div><h3>학과 찾기</h3><p>관심 키워드를 고르고 6개 학과의 이미지와 소개를 살펴봐요.</p></article>
+        <article class="step-card"><span class="step-number">04</span><div class="step-icon icon-rocket">↗</div><h3>학과 둘러보기</h3><p>6개 학과의 대표 이미지와 소개를 자유롭게 살펴봐요.</p></article>
       </div>
       <div class="home-bottom-note"><span>ⓘ</span><p><strong>안심하고 체험하세요.</strong> 얼굴 사진과 특징점은 저장하거나 앱 서버로 전송하지 않아요. 운세와 진로 콘텐츠는 재미를 위한 가상 결과예요.</p><span class="data-mini">${escapeHtml(datasetInfo)}</span></div>
     </section>
@@ -279,7 +274,7 @@ function renderFortuneResult() {
           <div class="animal-result-art"><img src="${animalProfile.image}" alt="${escapeHtml(animalProfile.name)} 임시 이미지" /></div>
         </section>` : ''}
         <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 실제 특징값입니다. 위 점수는 이 값을 내부 가중치 규칙으로 환산했지만, 성격·능력·실제 운명을 뜻하지 않습니다.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
-        <div class="result-actions"><button class="button button-primary button-large" data-action="open-departments">나에게 맞는 학과 찾기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button></div>
+        <div class="result-actions"><button class="button button-primary button-large" data-action="open-departments">학과 둘러보기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button></div>
       </section>
       <aside class="result-aside"><section class="panel qr-panel"><div class="qr-heading"><span class="panel-index">SAVE YOUR RESULT</span><h3>결과를 QR로 간직해요</h3><p>QR을 스캔하면 측정 데이터로 계산한 점수를 다시 확인할 수 있어요.</p></div><div class="qr-frame"><img id="qr-image" alt="가상 운세 복원 QR 코드" /><span class="qr-loading">QR 생성 중</span></div><span class="qr-caption">얼굴 사진·좌표·개인정보는 QR에 포함되지 않아요.</span><button class="text-button copy-link-button" data-action="copy-fortune-link">결과 링크 복사 ↗</button></section>
         <section class="panel privacy-mini-card"><span class="privacy-icon">⌑</span><strong>데이터는 내 기기에서</strong><p>카메라는 결과 화면으로 이동하면 자동으로 종료돼요. 측정값도 서버에 저장하지 않아요.</p></section>
@@ -308,13 +303,11 @@ function renderDepartmentCard(department) {
 function renderDepartmentsPage() {
   const restoredNotice = state.notice ? `<div class="notice-banner restored-banner"><span>✓</span><div>${escapeHtml(state.notice)}</div></div>` : '';
   const department = getSelectedDepartment() || state.data.departments.departments[0];
-  const allKeywords = [...new Set(state.data.departments.departments.flatMap((item) => item.keywords))];
   return `<main class="page-wrap app-page departments-page">
     ${restoredNotice}
-    <div class="page-title-row"><div><span class="section-kicker">STEP 04 — DEPARTMENT FINDER</span><h1>나에게 맞는 학과 찾기</h1><p>관심 키워드를 고르거나 6개 학과를 직접 살펴보세요. 얼굴 측정값은 학과 추천에 사용하지 않아요.</p></div><div class="step-pill active"><b>04</b><span>EXPLORE</span></div></div>
-    <section class="interest-panel panel"><div class="interest-panel-heading"><div><span class="panel-index">FIND YOUR INTEREST</span><h2>요즘 어떤 분야에 관심이 있나요?</h2></div><span class="optional-label">선택 사항</span></div><div class="interest-tags">${allKeywords.map((keyword) => `<button class="interest-tag ${state.selectedInterests.has(keyword) ? 'active' : ''}" data-action="toggle-interest" data-interest="${escapeHtml(keyword)}">${state.selectedInterests.has(keyword) ? '✓ ' : '+ '}${escapeHtml(keyword)}</button>`).join('')}</div><div class="interest-actions"><span>${state.selectedInterests.size ? `${state.selectedInterests.size}개 관심사 선택됨` : '관심사를 선택하면 어울리는 학과를 찾아드려요.'}</span><div><button class="text-button" data-action="clear-interests">초기화</button><button class="button button-primary button-small" data-action="recommend-interest" ${state.selectedInterests.size ? '' : 'disabled'}>관심사로 학과 찾기 →</button></div></div></section>
+    <div class="page-title-row"><div><span class="section-kicker">STEP 04 — DEPARTMENT EXPLORER</span><h1>학과 둘러보기</h1><p>6개 학과의 대표 이미지와 학습 내용, 프로젝트, 관련 진로를 확인해 보세요.</p></div><div class="step-pill active"><b>04</b><span>EXPLORE</span></div></div>
     ${department ? `<section class="department-feature-card">
-      <div class="department-art-panel"><div class="department-art-top"><span>DEPARTMENT PROFILE</span><span class="art-live"><i></i> FEATURED</span></div><div class="department-artwork"><img src="${escapeHtml(department.image)}" alt="${escapeHtml(department.department)} 대표 이미지" /></div><div class="department-image-caption">DEPARTMENT / ${escapeHtml(department.id.toUpperCase())}</div></div>
+      <div class="department-art-panel"><div class="department-art-top"><span>DEPARTMENT PROFILE</span><span class="art-live"><i></i> EXPLORE</span></div><div class="department-artwork"><img src="${escapeHtml(department.image)}" alt="${escapeHtml(department.department)} 대표 이미지" /></div><div class="department-image-caption">DEPARTMENT / ${escapeHtml(department.id.toUpperCase())}</div></div>
       <div class="department-feature-copy"><span class="department-label">학과 소개</span><h2>${escapeHtml(department.department)}</h2><p class="department-description">${escapeHtml(department.description)}</p><div class="department-keywords">${department.keywords.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="department-info-grid"><div><small>주요 학습 내용</small><p>${department.learning_topics.map(escapeHtml).join(' · ')}</p></div><div><small>대표 프로젝트</small><p>${department.projects.map(escapeHtml).join(' · ')}</p></div><div><small>관련 진로 예시</small><p>${department.careers.map(escapeHtml).join(' · ')}</p></div></div><div class="department-feature-actions"><button class="button button-primary" data-action="download-department">학과 소개 카드 저장 <span>↓</span></button><button class="button button-ghost" data-action="show-all-departments">다른 학과 둘러보기 ↘</button></div></div>
     </section>` : ''}
     <section class="department-explore-section" id="department-list"><div class="section-heading"><div><span class="section-kicker">DEPARTMENT EXPLORER</span><h2>6개 학과를 둘러보세요</h2></div><span class="section-side-note">학과 카드를 누르면 소개가 바뀝니다</span></div><div class="department-grid">${state.data.departments.departments.map(renderDepartmentCard).join('')}</div></section>
@@ -765,21 +758,6 @@ function selectDepartment(id) {
   render();
 }
 
-function recommendFromInterests() {
-  const interests = [...state.selectedInterests];
-  if (!interests.length) return;
-  const scored = state.data.departments.departments.map((department) => ({
-    department,
-    score: department.keywords.filter((keyword) => interests.includes(keyword)).length
-  }));
-  const bestScore = Math.max(...scored.map((item) => item.score));
-  const bestDepartments = scored.filter((item) => item.score === bestScore).map((item) => item.department);
-  state.selectedDepartmentId = randomItem(bestDepartments).id;
-  state.view = 'departments';
-  render();
-  showToast('선택한 관심사와 잘 맞는 학과를 찾았어요.');
-}
-
 function createShareUrl(kind) {
   const payload = createSharePayload(state.fortune, state.selectedDepartmentId, kind);
   // 해시가 중복되거나 이전 결과가 덧붙지 않도록 현재 페이지의 주소만 기준으로 만듭니다.
@@ -928,7 +906,12 @@ function drawBaseCard(ctx, canvas, eyebrow, title, subtitle) {
   ctx.font = '700 26px Arial, sans-serif';
   ctx.fillText(eyebrow, 128, 105);
   ctx.fillStyle = '#29354e';
-  ctx.font = '800 66px Arial, sans-serif';
+  let titleSize = 66;
+  while (titleSize > 42) {
+    ctx.font = `800 ${titleSize}px Arial, sans-serif`;
+    if (ctx.measureText(title).width <= 1100) break;
+    titleSize -= 1;
+  }
   ctx.fillText(title, 128, 195);
   ctx.fillStyle = '#68768c';
   ctx.font = '28px Arial, sans-serif';
@@ -999,46 +982,82 @@ async function downloadDepartmentCard() {
   const department = getSelectedDepartment();
   if (!department) return;
   if (!state.qrDataUrl || state.qrKind !== 'department') await generateQr('department');
+
   const canvas = document.createElement('canvas');
   canvas.width = 1400;
-  canvas.height = 1700;
+  canvas.height = 1900;
   const ctx = canvas.getContext('2d');
-  drawBaseCard(ctx, canvas, 'FACEPLAY  /  DEPARTMENT GUIDE', department.department, '관심 분야와 학과 정보를 한눈에 확인해 보세요.');
+  drawBaseCard(ctx, canvas, 'FACEPLAY  /  DEPARTMENT GUIDE', department.department, '관심 있는 학과의 학습 내용과 프로젝트를 확인해 보세요.');
 
-  roundedRect(ctx, 68, 330, 1264, 1220, 38, '#ffffff', '#e1ebe7');
+  roundedRect(ctx, 68, 330, 1264, 1450, 38, '#ffffff', '#e1ebe7');
   roundedRect(ctx, 110, 380, 430, 360, 28, '#f0faf6', '#e3f0eb');
   const departmentImage = await loadImage(department.image);
-  if (departmentImage) ctx.drawImage(departmentImage, 125, 395, 400, 330);
+  if (departmentImage) {
+    const scale = Math.min(390 / departmentImage.width, 320 / departmentImage.height);
+    const imageWidth = departmentImage.width * scale;
+    const imageHeight = departmentImage.height * scale;
+    ctx.drawImage(departmentImage, 125 + (400 - imageWidth) / 2, 395 + (330 - imageHeight) / 2, imageWidth, imageHeight);
+  }
 
-  ctx.fillStyle = '#0c9d90'; ctx.font = '700 22px Arial'; ctx.fillText('ABOUT THE DEPARTMENT', 590, 435);
-  ctx.fillStyle = '#35415a'; ctx.font = '700 38px Arial'; ctx.fillText(department.department, 590, 495);
-  ctx.fillStyle = '#68768c'; ctx.font = '27px Arial';
-  drawWrappedText(ctx, department.description, 590, 555, 650, 43, 4);
+  ctx.fillStyle = '#0c9d90'; ctx.font = '700 22px Arial, sans-serif'; ctx.fillText('ABOUT THE DEPARTMENT', 590, 435);
+  ctx.fillStyle = '#35415a';
+  let titleFontSize = 38;
+  while (titleFontSize > 25) {
+    ctx.font = `700 ${titleFontSize}px Arial, sans-serif`;
+    if (ctx.measureText(department.department).width <= 650) break;
+    titleFontSize -= 1;
+  }
+  ctx.fillText(department.department, 590, 495);
+  ctx.fillStyle = '#68768c'; ctx.font = '27px Arial, sans-serif';
+  const descriptionEnd = drawWrappedText(ctx, department.description, 590, 555, 650, 43, 5);
 
   const sections = [
     ['주요 학습 내용', department.learning_topics],
     ['대표 프로젝트', department.projects],
     ['관련 진로 예시', department.careers]
   ];
-  let y = 835;
+  let y = Math.max(790, descriptionEnd + 34);
   for (const [label, values] of sections) {
-    roundedRect(ctx, 112, y - 43, 1175, 145, 22, '#f7fafc', '#edf1f5');
-    ctx.fillStyle = '#0b998d'; ctx.font = '700 22px Arial'; ctx.fillText(label, 150, y);
-    ctx.fillStyle = '#40506a'; ctx.font = '27px Arial';
-    drawWrappedText(ctx, values.join('  ·  '), 150, y + 49, 1070, 38, 2);
-    y += 165;
+    const text = values.join('  ·  ');
+    ctx.font = '27px Arial, sans-serif';
+    const lines = wrapCanvasText(ctx, text, 1070);
+    const cardHeight = Math.max(145, 92 + lines.length * 39);
+    roundedRect(ctx, 112, y - 43, 1175, cardHeight, 22, '#f7fafc', '#edf1f5');
+    ctx.fillStyle = '#0b998d'; ctx.font = '700 22px Arial, sans-serif'; ctx.fillText(label, 150, y);
+    ctx.fillStyle = '#40506a'; ctx.font = '27px Arial, sans-serif';
+    drawCanvasLines(ctx, lines, 150, y + 49, 38);
+    y += cardHeight + 18;
   }
 
+  const footerY = Math.max(y + 18, 1585);
   if (state.qrDataUrl) {
     const qrImage = await loadImage(state.qrDataUrl);
-    roundedRect(ctx, 1100, 1450, 155, 155, 18, '#ffffff', '#e3ece8');
-    if (qrImage) ctx.drawImage(qrImage, 1110, 1460, 135, 135);
+    roundedRect(ctx, 1100, footerY - 20, 155, 155, 18, '#ffffff', '#e3ece8');
+    if (qrImage) ctx.drawImage(qrImage, 1110, footerY - 10, 135, 135);
   }
-  ctx.fillStyle = '#68768c'; ctx.font = '21px Arial';
-  ctx.fillText('QR에는 운세 점수와 선택한 학과 ID가 포함됩니다.', 150, 1505);
-  ctx.fillStyle = '#8792a3'; ctx.font = '19px Arial';
-  ctx.fillText('학과 탐색을 위한 소개용 콘텐츠이며 실제 적성 판정이 아닙니다.', 150, 1560);
+  ctx.fillStyle = '#68768c'; ctx.font = '21px Arial, sans-serif';
+  ctx.fillText('QR에는 운세 점수와 선택한 학과 ID가 포함됩니다.', 150, footerY + 35);
+  ctx.fillStyle = '#8792a3'; ctx.font = '19px Arial, sans-serif';
+  ctx.fillText('학과 탐색을 위한 소개용 콘텐츠이며 실제 적성 판정이 아닙니다.', 150, footerY + 90);
   saveCanvas(canvas, 'faceplay-department-card.png');
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = '';
+  for (const char of String(text)) {
+    const candidate = line + char;
+    if (line && ctx.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = char;
+    } else line = candidate;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCanvasLines(ctx, lines, x, y, lineHeight) {
+  lines.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
 }
 
 function saveCanvas(canvas, filename) {
@@ -1076,7 +1095,6 @@ function restartExperience() {
   state.metrics = null;
   state.snapshotDataUrl = ''; state.snapshotCanvas = null;
   state.metricHistory = [];
-  state.selectedInterests.clear();
   state.qrDataUrl = '';
   window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
   render();
@@ -1109,15 +1127,6 @@ app.addEventListener('click', async (event) => {
     await copyLink('fortune');
   } else if (action === 'copy-department-link') {
     await copyLink('department');
-  } else if (action === 'toggle-interest') {
-    const keyword = target.dataset.interest;
-    if (state.selectedInterests.has(keyword)) state.selectedInterests.delete(keyword);
-    else state.selectedInterests.add(keyword);
-    render();
-  } else if (action === 'clear-interests') {
-    state.selectedInterests.clear(); render();
-  } else if (action === 'recommend-interest') {
-    recommendFromInterests();
   } else if (action === 'select-department') {
     selectDepartment(target.dataset.department);
   } else if (action === 'show-all-departments') {
