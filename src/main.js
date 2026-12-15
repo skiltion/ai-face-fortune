@@ -266,7 +266,7 @@ function renderFortuneResult() {
           <div class="fortune-card-top"><div><span class="panel-index">DATA-BASED FORTUNE</span><h2>나의 가상 운세 리포트</h2></div><span class="fortune-sparkle">✳</span></div>
           <div class="fortune-highlight"><div class="highlight-label">측정 데이터 기준 가장 높은 점수</div><div class="highlight-content"><strong>${escapeHtml(topScore.category)}</strong><span>${topScore.score}<small> / 100</small></span></div><p>${escapeHtml(topScore.message)}</p></div>
           <div class="fortune-score-list">${fortune.results.map((item, index) => `<article class="fortune-score-row"><div class="score-row-index">0${index + 1}</div><div class="score-row-copy"><div class="score-row-title"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.band)}</span></div><p>${escapeHtml(item.message)}</p><div class="score-track"><span style="width:${item.score}%"></span></div></div><div class="score-number">${item.score}<small>점</small></div></article>`).join('')}</div>
-          <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>특징 분석 시작을 누른 순간의 정지 이미지에서 얼굴·눈·코·입의 기하학적 비율을 측정합니다. 각 측정값을 0~1로 정규화하고 항목별 가중 평균을 적용한 뒤, 중간 점수대가 과도하게 높아지지 않도록 보정해 60~100점으로 환산합니다. 움직임·눈 깜빡임·시간에 따른 표정 변화는 사용하지 않습니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
+          <section class="score-method-panel"><div class="score-method-heading"><span class="panel-index">SCORING RULE</span><strong>점수는 이렇게 계산했어요</strong></div><p>특징 분석 시작을 누른 순간의 정지 이미지에서 얼굴·눈·코·입의 기하학적 비율을 측정합니다. 각 측정값을 0~1로 정규화하고 항목별 가중 평균을 적용한 뒤 중간 점수가 높게 몰리지 않도록 보정해 60~100점으로 환산합니다. 움직임·눈 깜빡임·시간에 따른 표정 변화는 사용하지 않습니다. 측정할 수 없는 값은 해당 항목의 가중 평균에서 제외합니다.</p><div class="score-method-list">${fortune.results.map((item) => `<div class="score-method-row"><strong>${escapeHtml(item.category)}</strong><span>${escapeHtml(item.basis)}</span></div>`).join('')}</div><small>※ 가중치와 환산 범위는 서비스에서 정한 놀이용 규칙이며, 관상학·의학·심리학적 예측 기준이 아닙니다.</small></section>
           <div class="fortune-notice">ⓘ ${escapeHtml(fortune.notice)}</div>
         </div>
         ${animalProfile ? `<section class="panel animal-result-panel">
@@ -274,7 +274,7 @@ function renderFortuneResult() {
           <div class="animal-result-art"><img src="${animalProfile.image}" alt="${escapeHtml(animalProfile.name)} 임시 이미지" /></div>
         </section>` : ''}
         <section class="panel measured-result-panel"><div class="panel-heading"><div><span class="panel-index">REAL FACE DATA</span><h2>내 얼굴에서 측정한 특징</h2></div><span class="actual-data-tag">실제 모델 출력</span></div><p class="measured-description">아래 수치는 카메라에서 측정한 실제 특징값입니다. 위 점수는 이 값을 내부 가중치 규칙으로 환산했지만, 성격·능력·실제 운명을 뜻하지 않습니다.</p>${state.faceStats ? `<div class="metric-result-grid">${METRICS.map((item) => `<div class="metric-result-item"><span>${escapeHtml(item.name)}</span><strong>${formatMetric(item.id, state.faceStats[item.id])}</strong></div>`).join('')}</div>` : `<div class="restored-data-note">QR 결과에는 얼굴 측정 데이터가 포함되지 않아 이 기기에서 다시 측정값을 표시할 수 없습니다.</div>`}<div class="measured-footnote">${escapeHtml(state.data?.features?.notice || '')}</div></section>
-        <div class="result-actions"><button class="button button-primary button-large" data-action="open-departments">학과 둘러보기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button></div>
+        <div class="result-actions"><button class="button button-primary button-large" data-action="open-departments">학과 둘러보기 <b>→</b></button><button class="button button-ghost" data-action="download-fortune">결과 카드 이미지 저장 <span>↓</span></button><button class="button button-outline result-remeasure-button" data-action="remeasure">다시 측정하기 ↻</button></div>
       </section>
       <aside class="result-aside"><section class="panel qr-panel"><div class="qr-heading"><span class="panel-index">SAVE YOUR RESULT</span><h3>결과를 QR로 간직해요</h3><p>QR을 스캔하면 측정 데이터로 계산한 점수를 다시 확인할 수 있어요.</p></div><div class="qr-frame"><img id="qr-image" alt="가상 운세 복원 QR 코드" /><span class="qr-loading">QR 생성 중</span></div><span class="qr-caption">얼굴 사진·좌표·개인정보는 QR에 포함되지 않아요.</span><button class="text-button copy-link-button" data-action="copy-fortune-link">결과 링크 복사 ↗</button></section>
         <section class="panel privacy-mini-card"><span class="privacy-icon">⌑</span><strong>데이터는 내 기기에서</strong><p>카메라는 결과 화면으로 이동하면 자동으로 종료돼요. 측정값도 서버에 저장하지 않아요.</p></section>
@@ -1121,6 +1121,10 @@ app.addEventListener('click', async (event) => {
     openDepartments();
   } else if (action === 'download-fortune') {
     await downloadFortuneCard();
+  } else if (action === 'remeasure') {
+    state.fortune = null;
+    state.selectedDepartmentId = null;
+    await startCamera();
   } else if (action === 'download-department') {
     await downloadDepartmentCard();
   } else if (action === 'copy-fortune-link') {
