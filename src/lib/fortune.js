@@ -100,7 +100,10 @@ export function createFortune(data, metrics) {
     if (!rule) throw new Error(`점수 계산 기준이 없습니다: ${category.id}`);
     const index = weightedMean(rule.features(signals));
     if (index === null) throw new Error(`${category.name} 점수 계산에 필요한 측정값이 부족합니다.`);
-    return Math.max(60, Math.min(100, 60 + Math.round(index * 40)));
+    // 중간 구간의 점수 쏠림을 완화하되 최저·최고점(60점·100점)은 유지합니다.
+    // index가 0.5일 때 보정 폭이 가장 크고, 0 또는 1에 가까울수록 보정은 작아집니다.
+    const calibratedIndex = index - 0.6 * index * (1 - index);
+    return Math.max(60, Math.min(100, 60 + Math.round(calibratedIndex * 40)));
   });
   return createFortuneFromScores(data, scores);
 }

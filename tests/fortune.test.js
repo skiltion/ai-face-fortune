@@ -49,6 +49,13 @@ test('측정값을 바꾸면 가중치 공식에 따라 점수가 달라진다',
   assert.notDeepEqual(originalScores, changedScores);
 });
 
+
+test('일반적인 측정값의 평균 점수가 과도하게 높지 않도록 중간 구간을 보정한다', () => {
+  const result = createFortune(data, sampleMetrics);
+  const average = result.results.reduce((sum, item) => sum + item.score, 0) / result.results.length;
+  assert.ok(average < 85, `기준 측정값의 평균이 85점 미만이어야 합니다. 실제 평균: ${average}`);
+});
+
 test('색상·숫자·아이템·불필요한 행운 요소는 결과에 포함하지 않는다', () => {
   const result = createFortune(data, sampleMetrics);
   for (const key of ['color', 'number', 'item', 'character']) {
